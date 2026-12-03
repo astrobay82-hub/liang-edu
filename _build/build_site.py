@@ -228,7 +228,7 @@ def shell(title, desc, path, body, active='', head_extra='', og_image='/assets/o
 {body}
 </main>
 <footer class="site"><div class="wrap">
-  <div class="cols"><a href="/">首頁</a><a href="/#topics">文章分類</a><a href="/growth">雅淳醫師成長手帳</a><a href="/notes">看診手記</a><a href="/doctor">醫師介紹與門診</a><a href="/media">媒體報導與影音</a><a href="{REG}" target="_blank" rel="noopener">網路掛號</a><a href="{LINE_DR}" target="_blank" rel="noopener">雅淳醫師官方 LINE</a></div>
+  <div class="cols"><a href="/">首頁</a><a href="/#topics">文章分類</a><a href="/growth">雅淳醫師成長手帳</a><a href="/notes">看診手記</a><a href="/doctor">醫師介紹與門診</a><a href="/media">媒體報導與影音</a><a href="/adhd/">ADHD 圖文專區</a><a href="{REG}" target="_blank" rel="noopener">網路掛號</a><a href="{LINE_DR}" target="_blank" rel="noopener">雅淳醫師官方 LINE</a></div>
   <p>本網站內容為一般衛教資訊，不能取代醫師面對面診察。孩子精神活動力明顯變差、呼吸困難、意識改變或持續高燒等情況，請立即就醫。</p>
   <p>相關網站：<a href="https://chen.ialdsm.com/" target="_blank" rel="noopener">陳相如中醫師｜中醫傷科・運動照護</a>　<a href="https://ialdsm.com/" target="_blank" rel="noopener">國際全齡發展與運動醫學協會</a></p>
   <p>© 梁雅淳醫師｜台中慈濟醫院中醫部中醫兒科　內容更新：{UPDATED}</p>
@@ -434,6 +434,7 @@ home_body = f'''<div class="wrap">
   <div class="quick" aria-label="熱門搜尋"><button type="button">鼻過敏</button><button type="button">咳嗽</button><button type="button">發燒</button><button type="button">便秘</button><button type="button">長高</button><button type="button">睡眠</button><button type="button">ADHD</button><button type="button">產後</button><button type="button">月經</button><button type="button">更年期</button><button type="button">失眠</button></div>
   <a class="card doc-mini" href="/doctor" style="color:inherit;text-decoration:none"><img src="/assets/avatar.webp?v={V_AV}" width="56" height="56" alt=""><div><b>梁雅淳 醫師</b><p>台中慈濟醫院中醫兒科主任｜過敏免疫・兒童生長・脊椎側彎</p></div><span class="btn go">醫師介紹</span></a>
   <a class="card bp-promo" href="/growth"><span class="ic">🌱</span><div><b>雅淳醫師成長手帳（免費試用）</b><p>依孩子年齡看發展觀察重點、記錄生活與身高體重，回診前一鍵整理摘要。</p></div></a>
+  <a class="card bp-promo" href="/adhd/"><span class="ic">🧠</span><div><b>ADHD 圖文專區</b><p>成人 ADHD 的啟動、時間感、情緒、工作與伴侶溝通，用圖卡一則一個主題看懂。</p></div></a>
 </section>
 <section id="saved" hidden><div class="sec-title"><h2>我的收藏</h2></div><ul class="alist" id="saved-list"></ul></section>
 <section id="topics"><div class="sec-title"><h2>依身體系統瀏覽</h2></div><div class="systems">{sys_btns}</div></section>
@@ -584,6 +585,80 @@ qbody = f'''<div class="wrap qrsheet"><section class="hero noprint"><p class="ey
 <div class="qgrid">{qcards}</div><p class="qfoot">梁雅淳醫師｜台中慈濟醫院中醫兒科　婦兒中醫衛教專欄 liang.ialdsm.com</p></div>'''
 open(os.path.join(OUT, 'qr.html'), 'w', encoding='utf-8').write(shell('主題 QR 卡列印頁 - 梁雅淳醫師', '門診用主題 QR 卡。', '/qr', qbody, head_extra='<meta name="robots" content="noindex">'))
 
+# ---------------- ADHD 圖文專區（與兒科文章分開） ----------------
+from adhd_sets import SERIES as ADHD_SERIES
+ADHD_NOTE = ('圖卡描述的狀況很多人都會遇到，單一表現不代表 ADHD，也不能用來自我診斷。'
+             '若這些困擾長期影響工作、生活、情緒或關係，建議到身心科（精神科）由專業評估；'
+             '已在治療的人，用藥與治療調整請和主治醫師討論。')
+adhd_urls = []
+os.makedirs(os.path.join(OUT, 'adhd'), exist_ok=True)
+for ser in ADHD_SERIES:
+    posts = ser['posts']
+    for i, p in enumerate(posts):
+        slug, path = p['slug'], f'/adhd/{p["slug"]}'
+        w, h = p.get('w', 1080), p.get('h', 1350)
+        figs = ''.join(
+            f'<figure class="vcard"><a href="/cards/adhd/{slug}-{k}.webp" target="_blank" rel="noopener" aria-label="放大看：{e(c["title"])}">'
+            f'<img src="/cards/adhd/{slug}-{k}.webp" width="{w}" height="{h}" style="aspect-ratio:{w}/{h}" alt="{e(c["title"])}圖卡：{e(c["points"][0])}" loading="{"eager" if k == 1 else "lazy"}" decoding="async"></a>'
+            f'<figcaption><b>{k}. {e(c["title"])}</b><ul>' + ''.join(f'<li>{e(x)}</li>' for x in c['points']) + '</ul></figcaption></figure>'
+            for k, c in enumerate(p['cards'], 1))
+        toc = ''.join(f'<li>{e(c["title"])}</li>' for c in p['cards'])
+        prev_p = posts[i - 1] if i > 0 else None
+        next_p = posts[i + 1] if i + 1 < len(posts) else None
+        pn = '<nav class="pn" aria-label="上下篇">' + (f'<a href="/adhd/{prev_p["slug"]}"><small>← 上一則</small>{e(prev_p["title"])}</a>' if prev_p else '<span></span>') + (f'<a class="nx" href="/adhd/{next_p["slug"]}"><small>下一則 →</small>{e(next_p["title"])}</a>' if next_p else '<span></span>') + '</nav>'
+        others = ''.join(f'<li><a class="arow" href="/adhd/{x["slug"]}"><div class="t">{e(x["title"])}</div><div class="s">{len(x["cards"])} 張圖卡・{e(x["topic"])}</div></a></li>' for x in posts if x is not p)
+        desc = re.sub(r'\s+', '', p['lead'])
+        desc = (desc[:60].rstrip('，、：；') + '…' if len(desc) > 62 else desc) + '點開看完整圖解。'
+        ld = jsonld({'@context': 'https://schema.org', '@graph': [
+            {'@type': 'MedicalWebPage', 'headline': p['title'], 'description': desc, 'url': SITE + path, 'inLanguage': 'zh-Hant-TW',
+             'image': [f'{SITE}/cards/adhd/{slug}-{k}.webp' for k in range(1, len(p['cards']) + 1)],
+             'datePublished': p['date'], 'dateModified': p['date'], 'author': DR_PERSON,
+             'publisher': {'@type': 'Organization', 'name': '梁雅淳醫師婦兒中醫衛教專欄', 'logo': SITE + '/assets/apple-touch-icon.png'},
+             'about': 'ADHD', 'audience': {'@type': 'PeopleAudience', 'audienceType': ser['audience']}},
+            {'@type': 'BreadcrumbList', 'itemListElement': [
+                {'@type': 'ListItem', 'position': 1, 'name': '首頁', 'item': SITE + '/'},
+                {'@type': 'ListItem', 'position': 2, 'name': 'ADHD 圖文專區', 'item': SITE + '/adhd/'},
+                {'@type': 'ListItem', 'position': 3, 'name': p['title'], 'item': SITE + path}]}]})
+        body = f'''<article class="narrow art">
+<nav class="crumb" aria-label="導覽路徑"><a href="/">首頁</a>›<a href="/adhd/">ADHD 圖文專區</a>›<a href="/adhd/#{ser['id']}">{e(ser['short'])}</a>›<span>{i + 1}</span></nav>
+<h1>{e(p['title'])}</h1>
+<div class="meta"><span class="chip">{e(ser['name'])} {i + 1}</span><span class="chip gray">{len(p['cards'])} 張圖卡</span><span class="chip gray">{p['date'].replace('-', '/')}</span></div>
+<div class="actions">
+  <button class="btn" type="button" data-share="{SITE}{path}">{ICON['share']}<span>分享</span></button>
+  <a class="btn" href="https://social-plugins.line.me/lineit/share?url={SITE}{path}" target="_blank" rel="noopener">分享到 LINE</a>
+</div>
+<p class="focus"><small>這一則在說</small>{e(p['lead'])}</p>
+<section class="block"><h2><span class="tag">目錄</span>這組圖卡的重點</h2><ol class="prose">{toc}</ol></section>
+<section class="block visual" id="visual"><h2><span class="tag">圖解</span>{len(p['cards'])} 張圖卡一次看</h2><p class="note">點圖可放大，也可以長按存到手機。</p><div class="vgrid">{figs}</div>
+<a class="card vline" href="{LINE_DR}" target="_blank" rel="noopener"><span class="ic">LINE</span><div><b>想收到下一則 ADHD 圖卡？</b><p>加入雅淳醫師官方 LINE，掌握新圖卡、新文章與門診公告。</p></div></a></section>
+<section class="block"><div class="flag"><h2>看圖卡之前，先知道這件事</h2><p>{e(ADHD_NOTE)}</p></div></section>
+{DOCBOX}
+{pn}
+<h2 style="font-size:19px;margin:8px 0 12px">{e(ser['name'])}其他主題</h2>
+<ul class="alist">{others}</ul>
+</article>'''
+        open(os.path.join(OUT, 'adhd', f'{slug}.html'), 'w', encoding='utf-8').write(
+            shell(f'{p["seo"]} - 梁雅淳醫師', desc, path, body, head_extra=ld, og_image=f'/cards/adhd/{slug}-1.webp', og_type='article'))
+        adhd_urls.append(path)
+# hub
+hub_secs = ''
+for ser in ADHD_SERIES:
+    items = ''.join(f'''<li><a class="arow" href="/adhd/{p['slug']}" style="display:flex;gap:12px;align-items:center"><img src="/cards/adhd/{p['slug']}-1.webp" width="72" height="90" alt="" loading="lazy" style="flex:none;width:72px;height:90px;object-fit:cover;border-radius:8px"><div><div class="t">{k}. {e(p['title'])}</div><div class="s">{len(p['cards'])} 張圖卡・{p['date'].replace('-', '/')}</div></div></a></li>''' for k, p in enumerate(ser['posts'], 1))
+    hub_secs += f'<section id="{ser["id"]}"><div class="sec-title"><h2>{e(ser["name"])}（{len(ser["posts"])} 則）</h2></div><p class="note">{e(ser["intro"])}</p><ul class="alist">{items}</ul></section>'
+hub_total = sum(len(s['posts']) for s in ADHD_SERIES)
+hub_body = f'''<div class="narrow">
+<nav class="crumb" aria-label="導覽路徑"><a href="/">首頁</a>›<span>ADHD 圖文專區</span></nav>
+<section class="hero" style="padding-top:8px"><p class="eyebrow">ADHD 圖文專區・{hub_total} 則</p><h1>ADHD 圖文專區：用圖卡看懂大腦卡在哪裡</h1>
+<p class="lead">梁雅淳醫師在社群分享的 ADHD 系列圖卡，依主題整理在這裡。每一則都附文字重點，可以直接看、存圖，或分享給需要的人。</p></section>
+<div class="flag" style="margin-bottom:18px"><p>{e(ADHD_NOTE)}</p></div>
+{hub_secs}
+{DOCBOX}
+</div>'''
+hub_ld = jsonld({'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'ADHD 圖文專區', 'url': SITE + '/adhd/',
+                 'hasPart': [{'@type': 'MedicalWebPage', 'name': p['title'], 'url': f'{SITE}/adhd/{p["slug"]}'} for s in ADHD_SERIES for p in s['posts']]})
+open(os.path.join(OUT, 'adhd', 'index.html'), 'w', encoding='utf-8').write(
+    shell('成人ADHD圖卡整理｜ADHD圖文專區 - 梁雅淳醫師', f'成人 ADHD 啟動困難、時間感、情緒、工作、睡眠、伴侶溝通，梁雅淳醫師整理 {hub_total} 則圖卡與文字重點，點開找到你卡住的地方。', '/adhd/', hub_body, head_extra=hub_ld, og_image=f'/cards/adhd/{ADHD_SERIES[0]["posts"][0]["slug"]}-1.webp'))
+
 # ---------------- redirects for merged articles ----------------
 _rd = json.load(open(os.path.join(HERE, 'merged_redirects.json')))
 open(os.path.join(OUT, '_redirects'), 'w').write(''.join(f'/a/{a} /a/{b} 301\n/a/{a}.html /a/{b} 301\n' for a, b in _rd.items()))
@@ -594,7 +669,7 @@ for a in _rd:
 
 # ---------------- 404, sitemap, robots ----------------
 open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write(shell('找不到頁面｜梁雅淳醫師婦兒中醫衛教', '找不到這個頁面。', '/404', '<div class="narrow"><section class="hero"><h1>找不到這個頁面</h1><p class="lead">網址可能已更新。可以回首頁用搜尋找文章。</p><a class="btn pri" href="/">回首頁</a></section></div>'))
-urls = [('/', '1.0'), ('/doctor', '0.8'), ('/growth', '0.8'), ('/notes', '0.7'), ('/media', '0.7')] + [(f'/t/{s}', '0.7') for s, _, _, _ in TOPICS] + [(f'/a/{x["id"]}', '0.6') for x in flat_index]
+urls = [('/', '1.0'), ('/doctor', '0.8'), ('/growth', '0.8'), ('/notes', '0.7'), ('/media', '0.7'), ('/adhd/', '0.7')] + [(f'/t/{s}', '0.7') for s, _, _, _ in TOPICS] + [(f'/a/{x["id"]}', '0.6') for x in flat_index] + [(u, '0.6') for u in adhd_urls]
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{u}</loc><lastmod>{UPDATED}</lastmod><priority>{p}</priority></url>\n' for u, p in urls) + '</urlset>\n')
 open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
 print('pages', len(flat_index), 'notes', len(notes))
