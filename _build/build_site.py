@@ -670,7 +670,7 @@ for a in _rd:
 
 # ---------------- 官方身分查證中心 /verify ----------------
 # 官方育兒群組資料：拿到梁醫師確認的正式資訊後填入；None 時頁面顯示「以官方 LINE 公告為準」
-VERIFY_GROUP = None  # 例：{'name': '正式群組名稱', 'join': '入群方式說明', 'admins': ['管理員名稱', ...]}
+VERIFY_GROUP = {'name': '雙執照中醫媽咪｜結構×神經×發育・安心育兒避風港', 'url': 'https://reurl.cc/mzWdXW'}
 YT_CH = 'https://www.youtube.com/channel/UCVB7AiJIsFHC0nxxF2DYEmw'
 V_STYLE = '''<style>
 .vtop{background:#FFF4E5;border:1px solid #F1D3A8;border-radius:var(--r);padding:16px 18px;margin:4px 0 18px}
@@ -693,10 +693,9 @@ V_STYLE = '''<style>
 .v165 p{margin:0 0 8px;color:#6B3A2A;font-size:16.5px;font-weight:600}
 .v165 .btn{margin:4px}
 </style>'''
-if VERIFY_GROUP:
-    _vg = f'''<dl class="vkv"><dt>正式名稱</dt><dd>{e(VERIFY_GROUP["name"])}</dd><dt>入群方式</dt><dd>{e(VERIFY_GROUP["join"])}</dd><dt>管理員</dt><dd>{"、".join(e(a) for a in VERIFY_GROUP["admins"])}</dd></dl>'''
-else:
-    _vg = f'''<p>官方育兒群組的<b>正式名稱、入群方式及管理員名單</b>，以<a href="{LINE_DR}" target="_blank" rel="noopener">雅淳醫師官方 LINE</a>公告為準。收到群組邀請時，請先私訊官方 LINE 確認，再決定是否加入。</p>'''
+_vg = f'''<dl class="vkv"><dt>正式名稱</dt><dd>{e(VERIFY_GROUP["name"])}</dd><dt>入群網址</dt><dd><a href="{VERIFY_GROUP["url"]}" target="_blank" rel="noopener">{VERIFY_GROUP["url"].replace("https://", "")}</a></dd><dt>入群問題</dt><dd>孩子幾歲、想了解什麼問題</dd><dt>管理員</dt><dd>梁雅淳醫師本人</dd></dl>
+<div class="row" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px"><a class="btn pri" href="{VERIFY_GROUP["url"]}" target="_blank" rel="noopener">由官方網址加入育兒群組</a></div>
+<p class="vtip"><b>辨認管理員：</b>群組管理員只有梁醫師本人，名稱旁有<b>皇冠符號</b>。沒有皇冠符號、自稱梁醫師或管理員的帳號，都是假冒的。</p>'''
 verify_body = f'''<div class="narrow">
 <nav class="crumb" aria-label="導覽路徑"><a href="/">首頁</a>›<span>官方身分查證</span></nav>
 <section class="hero" style="padding-top:8px"><p class="eyebrow">防詐騙・官方資訊核對</p><h1>梁雅淳醫師｜官方身分查證中心</h1>
@@ -712,8 +711,8 @@ verify_body = f'''<div class="narrow">
 <section class="card vsec" id="group"><h2>1. 確認官方育兒群組</h2>
 {_vg}
 <p>在群組裡遇到下列情況，請先停下來，私訊官方 LINE 確認：</p>
-<ul><li>有人以「梁醫師」「助理」「管理員」名義私訊您</li><li>要求您加入其他 LINE 帳號、群組，或下載 App</li><li>推薦投資、理財、代操、高報酬方案</li><li>要求轉帳、提供帳戶或信用卡資料</li></ul>
-<p class="vtip">群組名稱和頭像都可以被複製，名稱看起來一樣，不代表是官方群組。</p>
+<ul><li>有人以「梁醫師」「助理」「管理員」名義私訊您，但沒有皇冠符號</li><li>要求您加入其他 LINE 帳號、群組，或下載 App</li><li>推薦投資、理財、代操、高報酬方案</li><li>要求轉帳、提供帳戶或信用卡資料</li></ul>
+<p class="vtip">群組名稱和頭像都可以被複製，名稱看起來一樣，不代表是官方群組。請只從上方官方網址加入。</p>
 </section>
 <section class="card vsec" id="line"><h2>2. 確認官方 LINE</h2>
 <dl class="vkv"><dt>帳號名稱</dt><dd>梁雅淳中醫師</dd><dt>LINE ID</dt><dd>@ftf2780r</dd><dt>加入連結</dt><dd><a href="{LINE_DR}" target="_blank" rel="noopener">{LINE_DR.replace("https://", "")}</a></dd></dl>
@@ -731,8 +730,8 @@ verify_body = f'''<div class="narrow">
 <p class="vtip">冒名帳號常用相似的名稱，例如多一個底線、點或數字。不在上方清單裡的帳號，都不是雅淳醫師的官方帳號。</p>
 </section>
 <section class="card vsec" id="events"><h2>4. 確認正式課程與活動</h2>
-<p>雅淳醫師的課程與活動消息，只會透過<b>本網站、官方 LINE 及上方的官方社群帳號</b>發布。報名或付款前，請私訊官方 LINE 核對：</p>
-<ul><li>活動或課程的正式名稱</li><li>報名網址</li><li>付款方式與收款單位</li></ul>
+<p class="vtop" style="margin:0 0 12px"><b>目前沒有任何公開報名的課程，也沒有任何付款管道。</b>凡是以雅淳醫師名義要求報名付費、轉帳或提供付款資料，都不是官方活動。</p>
+<p>日後若有正式課程或活動，只會透過<b>本網站、官方 LINE 及上方的官方社群帳號</b>公告。看到相關訊息時，請先私訊官方 LINE 核對活動名稱與報名網址。</p>
 <p>門診看診請使用<a href="{REG}" target="_blank" rel="noopener">台中慈濟醫院網路掛號系統</a>，門診時間見<a href="/doctor">醫師介紹與門診</a>。</p>
 </section>
 <section class="card vsec" id="report"><h2>回報疑似冒名詐騙</h2>
@@ -745,7 +744,7 @@ verify_body = f'''<div class="narrow">
 </div>'''
 verify_ld = jsonld({'@context': 'https://schema.org', '@type': 'WebPage', 'name': '梁雅淳醫師官方身分查證中心', 'url': SITE + '/verify', 'about': DR_PERSON})
 open(os.path.join(OUT, 'verify.html'), 'w', encoding='utf-8').write(shell(
-    '官方帳號查證・防詐騙 - 梁雅淳醫師', '梁雅淳醫師官方 LINE、育兒群組、Facebook、Threads、IG、YouTube 與課程活動查證。梁醫師不會邀請您投資理財，疑似詐騙請撥 165，加入群組前先來核對。',
+    '官方帳號查證・防詐騙 - 梁雅淳醫師', '梁雅淳醫師官方育兒群組、LINE、Facebook、Threads、IG、YouTube 查證。目前沒有公開收費課程，梁醫師不會邀請您投資理財，疑似詐騙請撥 165，加入前先來核對。',
     '/verify', verify_body, active='doctor', head_extra=verify_ld + V_STYLE))
 
 # ---------------- 404, sitemap, robots ----------------
