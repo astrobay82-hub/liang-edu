@@ -338,3 +338,8 @@ footer.site .cols{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px}
 .vgrid{display:grid;grid-template-columns:1fr;gap:0 16px}
 .vgrid .vcard img{aspect-ratio:1080/1350}
 @media(min-width:640px){.vgrid{grid-template-columns:1fr 1fr}}
+
+/* ---------- 防詐提醒條（首頁） ---------- */
+.vbar{display:flex;gap:10px;align-items:center;margin:14px 0 0;padding:10px 14px;background:#FFF4E5;border:1px solid #F1D3A8;border-radius:12px;color:#7A4A12;font-size:14.5px;line-height:1.55}
+.vbar b{flex:none;background:#C2410C;color:#fff;font-size:12.5px;padding:2px 9px;border-radius:999px}
+.vbar:hover{border-color:#C2410C;text-decoration:none}
