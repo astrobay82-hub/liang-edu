@@ -435,7 +435,7 @@ home_body = f'''<div class="wrap">
   <div class="quick" aria-label="熱門搜尋"><button type="button">鼻過敏</button><button type="button">咳嗽</button><button type="button">發燒</button><button type="button">便秘</button><button type="button">長高</button><button type="button">睡眠</button><button type="button">ADHD</button><button type="button">產後</button><button type="button">月經</button><button type="button">更年期</button><button type="button">失眠</button></div>
   <a class="card doc-mini" href="/doctor" style="color:inherit;text-decoration:none"><img src="/assets/avatar.webp?v={V_AV}" width="56" height="56" alt=""><div><b>梁雅淳 醫師</b><p>台中慈濟醫院中醫兒科主任｜過敏免疫・兒童生長・脊椎側彎</p></div><span class="btn go">醫師介紹</span></a>
   <a class="card bp-promo" href="/growth"><span class="ic">🌱</span><div><b>雅淳醫師成長手帳（免費試用）</b><p>依孩子年齡看發展觀察重點、記錄生活與身高體重，回診前一鍵整理摘要。</p></div></a>
-  <a class="card bp-promo" href="/adhd/"><span class="ic">🧠</span><div><b>ADHD 圖文專區</b><p>成人 ADHD 的啟動、時間感、情緒、工作與伴侶溝通，用圖卡一則一個主題看懂。</p></div></a>
+  <a class="card bp-promo" href="/adhd/"><span class="ic">🧠</span><div><b>ADHD 圖文專區</b><p>兒童、青少年到成人 ADHD 的啟動、情緒、寫作業、時間感與睡眠，用圖卡一則一個主題看懂。</p></div></a>
 </section>
 <section id="saved" hidden><div class="sec-title"><h2>我的收藏</h2></div><ul class="alist" id="saved-list"></ul></section>
 <section id="topics"><div class="sec-title"><h2>依身體系統瀏覽</h2></div><div class="systems">{sys_btns}</div></section>
@@ -658,7 +658,7 @@ hub_body = f'''<div class="narrow">
 hub_ld = jsonld({'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'ADHD 圖文專區', 'url': SITE + '/adhd/',
                  'hasPart': [{'@type': 'MedicalWebPage', 'name': p['title'], 'url': f'{SITE}/adhd/{p["slug"]}'} for s in ADHD_SERIES for p in s['posts']]})
 open(os.path.join(OUT, 'adhd', 'index.html'), 'w', encoding='utf-8').write(
-    shell('成人ADHD圖卡整理｜ADHD圖文專區 - 梁雅淳醫師', f'成人 ADHD 啟動困難、時間感、情緒、工作、睡眠、伴侶溝通，梁雅淳醫師整理 {hub_total} 則圖卡與文字重點，點開找到你卡住的地方。', '/adhd/', hub_body, head_extra=hub_ld, og_image=f'/cards/adhd/{ADHD_SERIES[0]["posts"][0]["slug"]}-1.webp'))
+    shell('ADHD圖卡整理｜兒童・青少年・成人 - 梁雅淳醫師', f'兒童、青少年到成人 ADHD 的啟動、時間感、情緒、寫作業、工作與睡眠，梁雅淳醫師整理 {hub_total} 則圖卡與文字重點，點開找到卡住的地方。', '/adhd/', hub_body, head_extra=hub_ld, og_image=f'/cards/adhd/{ADHD_SERIES[0]["posts"][0]["slug"]}-1.webp'))
 
 # ---------------- redirects for merged articles ----------------
 _rd = json.load(open(os.path.join(HERE, 'merged_redirects.json')))
