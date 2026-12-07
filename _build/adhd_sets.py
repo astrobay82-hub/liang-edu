@@ -5,6 +5,7 @@
 # 新增系列：在 SERIES 加一筆；新增一則：在該系列 posts 末尾加一筆，再跑 build_site.py。
 
 from adhd_kid import KID_POSTS
+from adhd_add import ADD_POSTS
 
 SERIES = [{
     'id': 'adult',
@@ -296,4 +297,12 @@ SERIES = [{
     'src': '週二(一)ADHD系列',
     'intro': '寫給 ADHD 孩子的家長，也有給青少年自己看的篇章：多巴胺、情緒、寫作業、考試、手機、睡前、早上出門，到青春期的執行功能與高自主感孩子的相處，每張圖卡都附居家建議。',
     'posts': KID_POSTS,
+}, {
+    'id': 'add',
+    'name': '注意力不足型 ADD 系列',
+    'short': 'ADD',
+    'audience': '家長與老師',
+    'src': '週日(一)ADD系列',
+    'intro': '安靜、乖巧、不吵不鬧，也可能每天都很吃力。寫給注意力不足型（ADD／ADHD-I）孩子的家長和老師：ADD 和 ADHD 的差別、實用引導、隱形鷹架、親師溝通、可直接複製的給老師的信，以及早期常被忽略的小細節。',
+    'posts': ADD_POSTS,
 }]
