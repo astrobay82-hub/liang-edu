@@ -7,6 +7,7 @@
 from adhd_kid import KID_POSTS
 from adhd_add import ADD_POSTS
 from adhd_au import AU_POSTS
+from adhd_asd import ASD_POSTS
 
 SERIES = [{
     'id': 'adult',
@@ -314,4 +315,12 @@ SERIES = [{
     'src': '週六(一)AuDHD系列',
     'intro': 'AuDHD 是 ADHD 與自閉症類群（ASD）特質同時存在，孩子常像同時踩油門和煞車。三個子系列：家長的 5 個預期心理、孩子沒說出口的心聲（出門崩潰、放學爆炸、作業拖延、社交受挫、感官過載……）、完美主義解套指南。',
     'posts': AU_POSTS,
+}, {
+    'id': 'asd',
+    'name': 'ASD 系列',
+    'short': 'ASD',
+    'audience': '家長・老師',
+    'src': '週三(一)ASD系列',
+    'intro': '自閉症類群（ASD）孩子常被誤會成故意、沒禮貌、固執或玻璃心。九個主題：10 個常見誤解、入門共感、社交理解、情緒爆炸、感覺敏感、執行功能、語言與溝通、學校適應、親子引導，帶家長和老師看懂孩子卡在哪裡、可以怎麼幫。',
+    'posts': ASD_POSTS,
 }]
