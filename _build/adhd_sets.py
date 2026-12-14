@@ -6,6 +6,7 @@
 
 from adhd_kid import KID_POSTS
 from adhd_add import ADD_POSTS
+from adhd_au import AU_POSTS
 
 SERIES = [{
     'id': 'adult',
@@ -305,4 +306,12 @@ SERIES = [{
     'src': '週日(一)ADD系列',
     'intro': '安靜、乖巧、不吵不鬧，也可能每天都很吃力。寫給注意力不足型（ADD／ADHD-I）孩子的家長和老師：ADD 和 ADHD 的差別、實用引導、隱形鷹架、親師溝通、可直接複製的給老師的信，以及早期常被忽略的小細節。',
     'posts': ADD_POSTS,
+}, {
+    'id': 'audhd',
+    'name': 'AuDHD 系列',
+    'short': 'AuDHD',
+    'audience': '家長',
+    'src': '週六(一)AuDHD系列',
+    'intro': 'AuDHD 是 ADHD 與自閉症類群（ASD）特質同時存在，孩子常像同時踩油門和煞車。三個子系列：家長的 5 個預期心理、孩子沒說出口的心聲（出門崩潰、放學爆炸、作業拖延、社交受挫、感官過載……）、完美主義解套指南。',
+    'posts': AU_POSTS,
 }]
