@@ -228,7 +228,7 @@ def shell(title, desc, path, body, active='', head_extra='', og_image='/assets/o
 {body}
 </main>
 <footer class="site"><div class="wrap">
-  <div class="cols"><a href="/">首頁</a><a href="/#topics">文章分類</a><a href="/growth">雅淳醫師成長手帳</a><a href="/notes">看診手記</a><a href="/doctor">醫師介紹與門診</a><a href="/media">媒體報導與影音</a><a href="/adhd/">ADHD 圖文專區</a><a href="/emotion/">孩子情緒與 EQ 圖文專區</a><a href="/verify">官方身分查證</a><a href="{REG}" target="_blank" rel="noopener">網路掛號</a><a href="{LINE_DR}" target="_blank" rel="noopener">雅淳醫師官方 LINE</a></div>
+  <div class="cols"><a href="/">首頁</a><a href="/#topics">文章分類</a><a href="/growth">雅淳醫師成長手帳</a><a href="/notes">看診手記</a><a href="/doctor">醫師介紹與門診</a><a href="/media">媒體報導與影音</a><a href="/adhd/">ADHD 圖文專區</a><a href="/emotion/">孩子情緒與 EQ 圖文專區</a><a href="/sleep/">睡眠圖文專區</a><a href="/verify">官方身分查證</a><a href="{REG}" target="_blank" rel="noopener">網路掛號</a><a href="{LINE_DR}" target="_blank" rel="noopener">雅淳醫師官方 LINE</a></div>
   <p>本網站內容為一般衛教資訊，不能取代醫師面對面診察。孩子精神活動力明顯變差、呼吸困難、意識改變或持續高燒等情況，請立即就醫。</p>
   <p>相關網站：<a href="https://chen.ialdsm.com/" target="_blank" rel="noopener">陳相如中醫師｜中醫傷科・運動照護</a>　<a href="https://ialdsm.com/" target="_blank" rel="noopener">國際全齡發展與運動醫學協會</a></p>
   <p>© 梁雅淳醫師｜台中慈濟醫院中醫部中醫兒科　內容更新：{UPDATED}</p>
@@ -437,6 +437,7 @@ home_body = f'''<div class="wrap">
   <a class="card bp-promo" href="/growth"><span class="ic">🌱</span><div><b>雅淳醫師成長手帳（免費試用）</b><p>依孩子年齡看發展觀察重點、記錄生活與身高體重，回診前一鍵整理摘要。</p></div></a>
   <a class="card bp-promo" href="/adhd/"><span class="ic">🧠</span><div><b>ADHD 圖文專區</b><p>兒童、青少年、成人 ADHD，安靜型的 ADD，AuDHD 與 ASD，用圖卡一則一個主題看懂。</p></div></a>
   <a class="card bp-promo" href="/emotion/"><span class="ic">💛</span><div><b>孩子情緒與 EQ 圖文專區</b><p>情緒爆炸前中後、情緒粒度、挫折容忍度、學齡前暴怒安撫，用圖卡陪孩子練情緒。</p></div></a>
+  <a class="card bp-promo" href="/sleep/"><span class="ic">🌙</span><div><b>睡眠圖文專區</b><p>寶寶夜醒、孩子打呼張口睡、夜驚、考前失眠，用圖卡看懂睡眠卡在哪。</p></div></a>
 </section>
 <section id="saved" hidden><div class="sec-title"><h2>我的收藏</h2></div><ul class="alist" id="saved-list"></ul></section>
 <section id="topics"><div class="sec-title"><h2>依身體系統瀏覽</h2></div><div class="systems">{sys_btns}</div></section>
