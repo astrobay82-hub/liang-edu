@@ -324,3 +324,11 @@ SERIES = [{
     'intro': '自閉症類群（ASD）孩子常被誤會成故意、沒禮貌、固執或玻璃心。九個主題：10 個常見誤解、入門共感、社交理解、情緒爆炸、感覺敏感、執行功能、語言與溝通、學校適應、親子引導，帶家長和老師看懂孩子卡在哪裡、可以怎麼幫。',
     'posts': ASD_POSTS,
 }]
+
+# 2026-12-15 新增：成人 13–14、兒童 14–16（見 adhd_more.py）
+from adhd_more import ADULT_MORE, KID_MORE
+for _s in SERIES:
+    if _s['id'] == 'adult':
+        _s['posts'] = _s['posts'] + ADULT_MORE
+    elif _s['id'] == 'kid':
+        _s['posts'] = _s['posts'] + KID_MORE
