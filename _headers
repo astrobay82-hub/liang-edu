@@ -3,6 +3,8 @@
 /cards/line/*
   Access-Control-Allow-Origin: https://manager.line.biz
   X-Robots-Tag: noindex
+/workshop/*
+  X-Robots-Tag: noindex, nofollow
 /cards/*
   Cache-Control: public, max-age=86400
 /*

@@ -1,0 +1,2383 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>成長偵探工作坊：解密兒童身高與發育時鐘</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln palette & craft tokens */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* 2. Typography adapted for Traditional Chinese editorial craft */
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-cinnabar-left: 3px solid var(--tertiary);
+      --rule-moss-left: 3px solid var(--secondary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.12em;
+
+      /* 3. Shared design foundation tokens */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.8vw, 3.25rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.3vw, 2.05rem);
+      --subhead-size: clamp(1.0625rem, 0.98rem + 0.45vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Editorial Page Container */
+    .page-shell {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Typography helpers */
+    .mono-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      display: block;
+    }
+    .zh-kicker {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+      display: block;
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      margin: var(--space-sm) 0 0;
+      color: var(--on-surface);
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+      max-width: 56ch;
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface);
+    }
+    .prose {
+      max-width: 64ch;
+      color: var(--on-surface-variant);
+      margin: var(--space-md) 0 0;
+    }
+    .prose strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .tabular-num {
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Masthead & Seal Stamp */
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-sumi);
+    }
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .issue-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-linen);
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      border-radius: var(--rounded);
+    }
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      flex-shrink: 0;
+      line-height: 1.3;
+      user-select: none;
+    }
+
+    /* Quick Jump Index Bar */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-bottom: var(--rule-linen);
+    }
+    .toc-btn {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toc-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .toc-num {
+      font-family: var(--font-label);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Key Figures Strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .washi-card.is-cinnabar {
+      border-left: var(--rule-cinnabar-left);
+    }
+    .washi-card.is-moss {
+      border-left: var(--rule-moss-left);
+    }
+    .washi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.85rem);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .washi-note {
+      color: var(--secondary);
+      font-size: 0.84rem;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    /* Section Spacing */
+    .editorial-section {
+      padding-top: var(--space-2xl);
+      margin-top: var(--space-2xl);
+      border-top: var(--rule-linen);
+    }
+    .editorial-section.is-first {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-xl);
+      border-top: none;
+    }
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================
+       Section 01: 24-Hour Growth Clock
+       ========================================= */
+    .clock-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+    .clock-stage {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-left: var(--rule-sumi-left);
+    }
+    .clock-svg-wrap {
+      width: 100%;
+      max-width: 320px;
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .clock-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .clock-arc {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out);
+    }
+    .clock-arc:hover {
+      opacity: 0.85;
+    }
+    .clock-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded);
+      margin-right: var(--space-xs);
+      vertical-align: middle;
+    }
+
+    .clock-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .phase-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .phase-btn {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-sm);
+      min-height: 48px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .phase-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .phase-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .phase-btn .p-time {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      opacity: 0.85;
+    }
+    .phase-btn .p-name {
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .phase-detail-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .phase-detail-card.is-peak {
+      border-left: var(--rule-cinnabar-left);
+    }
+    .phase-detail-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .phase-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 2px var(--space-sm);
+      border: var(--rule-linen);
+      background: var(--background);
+      color: var(--secondary);
+      border-radius: var(--rounded);
+    }
+    .phase-badge.is-alert {
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+    .phase-title {
+      font-family: var(--font-headline);
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: var(--space-xs) 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .phase-desc {
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+    .phase-action-box {
+      background: var(--background);
+      border: var(--rule-linen);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .phase-action-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .phase-nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .btn-outline {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-outline:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      opacity: 0.88;
+    }
+
+    /* Hormone Curve Ribbon */
+    .hormone-panel {
+      margin-top: var(--space-lg);
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .hormone-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .hormone-chart-wrap {
+      width: 100%;
+      min-height: 170px;
+    }
+    .hormone-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* =========================================
+       Section 02: Four Pillars (Eat, Sleep, Move, Mind)
+       ========================================= */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .pillar-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .pillar-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-sm);
+    }
+    .pillar-title {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .pillar-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .pillar-lead {
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .pillar-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      color: var(--on-surface-variant);
+      font-size: 0.94rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .pillar-list li strong {
+      color: var(--on-surface);
+    }
+
+    /* Prescription Sub-modules */
+    .prescription-block {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-xl);
+      border-top: var(--rule-linen);
+    }
+    .age-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .age-btn {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .age-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .age-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .rx-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .rx-tile {
+      background: var(--surface-container-low);
+      border-top: var(--rule-sumi);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .rx-tile-val {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .rx-tile-note {
+      font-size: 0.82rem;
+      color: var(--secondary);
+      line-height: 1.45;
+    }
+
+    /* Editorial Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-lg);
+      background: var(--background);
+    }
+    .editorial-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .editorial-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      background: var(--surface-container-low);
+    }
+    .editorial-table td {
+      padding: var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      color: var(--on-surface-variant);
+    }
+    .editorial-table td strong {
+      color: var(--on-surface);
+    }
+    .tag-good {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--secondary);
+      color: var(--secondary);
+      border-radius: var(--rounded);
+    }
+    .tag-caution {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      border-radius: var(--rounded);
+    }
+
+    /* Exercise FITT strip */
+    .fitt-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .workout-flow {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .flow-step {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    /* =========================================
+       Section 03: Parent-Child Checklist
+       ========================================= */
+    .checklist-summary {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      margin-top: var(--space-lg);
+    }
+    .progress-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin: var(--space-md) 0;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .pillar-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .pillar-score-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-linen);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+    }
+    .pillar-score-chip.is-full {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .coach-note {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--on-surface);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+
+    .checklist-groups {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .check-group {
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border-top: var(--rule-sumi);
+    }
+    .check-group-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 0 0 var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 48px;
+      text-align: left;
+      width: 100%;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      background: var(--surface-container);
+    }
+    .check-item[aria-checked="true"] {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .check-box {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      margin-top: 3px;
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--background);
+      color: var(--on-primary);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item[aria-checked="true"] .check-box {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .check-text {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+    .check-item[aria-checked="true"] .check-text {
+      color: var(--secondary);
+      font-weight: 500;
+    }
+    .checklist-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      align-items: center;
+    }
+    .status-feedback {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-height: 1.2em;
+    }
+
+    /* =========================================
+       Section 04: Red Flags & Target Height Tool
+       ========================================= */
+    .redflag-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .redflag-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-cinnabar-left);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .redflag-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 500;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .redflag-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .redflag-body {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Target Height Estimator */
+    .estimator-panel {
+      margin-top: var(--space-xl);
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .estimator-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      margin-top: var(--space-md);
+      align-items: start;
+    }
+    .input-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .sex-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+    }
+    .sex-btn {
+      background: var(--background);
+      border: var(--rule-linen);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .sex-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .slider-number-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    input[type="number"] {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+    }
+
+    .estimator-output {
+      background: var(--background);
+      border: var(--rule-linen);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .est-result-row {
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-md);
+    }
+    .est-result-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .est-big {
+      font-family: var(--font-headline);
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .rate-status {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 3px var(--space-sm);
+      border-radius: var(--rounded);
+      margin-top: var(--space-xs);
+    }
+    .rate-status.is-ok {
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
+    }
+    .rate-status.is-warn {
+      background: var(--surface-container-low);
+      color: var(--warning);
+      border: 1px solid var(--warning);
+    }
+    .rate-status.is-alert {
+      background: var(--surface-container-low);
+      color: var(--tertiary);
+      border: 1px solid var(--tertiary);
+    }
+
+    /* Clinic Prep Card */
+    .clinic-prep {
+      margin-top: var(--space-lg);
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      border-top: var(--rule-sumi);
+      border-radius: var(--rounded);
+    }
+    .prep-list {
+      margin: var(--space-sm) 0 0;
+      padding-left: 1.25rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Footer */
+    .editorial-footer {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-lg);
+      border-top: var(--rule-sumi);
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 768px) {
+      .clock-layout,
+      .pillars-grid,
+      .checklist-groups,
+      .redflag-grid,
+      .estimator-grid {
+        grid-template-columns: 1fr;
+      }
+      .rx-metrics-row,
+      .fitt-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .workout-flow {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      }
+      .masthead {
+        gap: var(--space-md);
+        padding-bottom: var(--space-lg);
+      }
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+      .phase-pills {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .rx-metrics-row,
+      .fitt-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <!-- Editorial Masthead -->
+    <header class="masthead">
+      <div>
+        <div class="masthead-meta">
+          <span class="mono-kicker">GROWTH DETECTIVE WORKSHOP · DIGITAL EDITION</span>
+          <span class="issue-tag">現場 QR 延伸閱讀手冊</span>
+        </div>
+        <h1 class="display-title">成長偵探工作坊：解密兒童身高與發育時鐘</h1>
+        <p class="subhead-moss">寫給家長與孩子的日常節律手冊——從吃、睡、動、心四個座標，讀懂生長板與荷爾蒙的黃金訊號。</p>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">發育特刊・零壹</div>
+    </header>
+
+    <!-- Quick Navigation Strip -->
+    <nav class="toc-strip" aria-label="手冊章節目錄">
+      <button type="button" class="toc-btn" onclick="jumpToSection('sec-clock')"><span class="toc-num">01</span> 24 小時發育時鐘</button>
+      <button type="button" class="toc-btn" onclick="jumpToSection('sec-pillars')"><span class="toc-num">02</span> 吃睡動心與處方</button>
+      <button type="button" class="toc-btn" onclick="jumpToSection('sec-checklist')"><span class="toc-num">03</span> 親子檢核清單</button>
+      <button type="button" class="toc-btn" onclick="jumpToSection('sec-alerts')"><span class="toc-num">04</span> 紅燈警訊與試算</button>
+    </nav>
+
+    <!-- Opening Thesis & Key Metrics -->
+    <section class="editorial-section is-first">
+      <p class="prose">
+        孩子的身高從來不只是遺傳的單選題。在生長板尚未閉合之前，大腦腦下垂體與骨骼軟骨細胞每天都在進行一場精密的二十四小時接力賽：<strong>白天靠日照與縱向跳躍喚醒骨骼應力，夜晚靠低胰島素與深層熟睡釋放生長激素脈衝</strong>。這份數位延伸手冊整理了工作坊的核心科學處方，方便親子隨時滑動對照、一起練習把好習慣落實到日常節律裡。
+      </p>
+
+      <div class="metrics-grid">
+        <div class="washi-card is-cinnabar">
+          <span class="mono-kicker">PEAK GH SECRETION</span>
+          <div class="washi-value tabular-num">70–80%</div>
+          <div class="washi-note">全日生長激素多在夜間 22:00–02:00 的深層慢波睡眠中脈衝釋放</div>
+        </div>
+        <div class="washi-card is-moss">
+          <span class="mono-kicker">DAILY MOVEMENT</span>
+          <div class="washi-value tabular-num">30–60 分</div>
+          <div class="washi-note">每日建議中高強度垂直跳躍或伸展運動時間，搭配 15 分鐘日照</div>
+        </div>
+        <div class="washi-card">
+          <span class="mono-kicker">CLINICAL BASELINE</span>
+          <div class="washi-value tabular-num">4 cm / 年</div>
+          <div class="washi-note">4 歲至青春期前的年成長底線；若低於此速率應安排專業評估</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         SECTION 01: 24-Hour Growth Clock
+         ========================================= -->
+    <section id="sec-clock" class="editorial-section reveal-item">
+      <div class="section-header">
+        <span class="mono-kicker">01 · CIRCADIAN GROWTH CLOCK</span>
+        <h2 class="section-heading">身體裡有一座成長時鐘：點選時段，看見荷爾蒙的日夜分工</h2>
+        <p class="prose">生長激素（GH）、褪黑激素與皮質醇各自有嚴格的上班時間。試著輕點下方圓形時鐘的各色弧段或時間按鈕，觀察每一段生活作息如何牽動發育節律。</p>
+      </div>
+
+      <div class="clock-layout">
+        <!-- Interactive SVG Dial -->
+        <div class="clock-stage">
+          <div class="clock-svg-wrap">
+            <svg id="growth-clock-svg" class="clock-svg" viewBox="0 0 360 360" role="img" aria-label="24 小時兒童成長發育互動時鐘">
+              <!-- Base outer ring -->
+              <circle cx="180" cy="180" r="144" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <circle cx="180" cy="180" r="96" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+
+              <!-- Clickable 24H Phase Arcs (rendered by JS for exact math) -->
+              <g id="clock-arcs-layer"></g>
+              <!-- Hour ticks & labels -->
+              <g id="clock-ticks-layer" aria-hidden="true"></g>
+              <!-- Active indicator needle -->
+              <g id="clock-needle" aria-hidden="true">
+                <line x1="180" y1="180" x2="180" y2="62" stroke="var(--outline)" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="180" cy="62" r="5" fill="var(--tertiary)"/>
+                <circle cx="180" cy="180" r="6" fill="var(--outline)"/>
+              </g>
+
+              <!-- Center readout -->
+              <text id="clock-center-time" x="180" y="168" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="14" font-weight="500">22:00–02:00</text>
+              <text id="clock-center-title" x="180" y="196" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-headline)" font-size="17" font-weight="600">深層熟睡高峰</text>
+              <text id="clock-center-sub" x="180" y="218" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">點選外圈切換時段</text>
+            </svg>
+          </div>
+
+          <div class="clock-legend" aria-hidden="true">
+            <span><span class="legend-dot" style="background: var(--data-2);"></span>生長激素黃金峰</span>
+            <span><span class="legend-dot" style="background: var(--data-1);"></span>運動／日照促進</span>
+            <span><span class="legend-dot" style="background: var(--data-4);"></span>營養／節律銜接</span>
+          </div>
+        </div>
+
+        <!-- Controls + Briefing Card -->
+        <div class="clock-controls">
+          <div class="phase-pills" role="tablist" aria-label="24 小時發育時段選單">
+            <button type="button" class="phase-btn" data-phase="0" onclick="selectClockPhase(0)">
+              <span class="p-time">06:30–08:00</span>
+              <span class="p-name">晨光與早餐</span>
+            </button>
+            <button type="button" class="phase-btn" data-phase="1" onclick="selectClockPhase(1)">
+              <span class="p-time">10:00–15:30</span>
+              <span class="p-name">課間與日照</span>
+            </button>
+            <button type="button" class="phase-btn" data-phase="2" onclick="selectClockPhase(2)">
+              <span class="p-time">16:00–18:00</span>
+              <span class="p-name">黃金跳躍窗</span>
+            </button>
+            <button type="button" class="phase-btn" data-phase="3" onclick="selectClockPhase(3)">
+              <span class="p-time">18:30–20:00</span>
+              <span class="p-name">晚餐與停食</span>
+            </button>
+            <button type="button" class="phase-btn" data-phase="4" onclick="selectClockPhase(4)">
+              <span class="p-time">20:30–21:30</span>
+              <span class="p-name">降光與收心</span>
+            </button>
+            <button type="button" class="phase-btn is-active" data-phase="5" onclick="selectClockPhase(5)">
+              <span class="p-time">22:00–02:00</span>
+              <span class="p-name">深睡夜班車</span>
+            </button>
+          </div>
+
+          <div id="phase-detail-card" class="phase-detail-card is-peak" aria-live="polite">
+            <div class="phase-detail-top">
+              <span id="phase-time-badge" class="phase-badge is-alert">22:00 – 02:00</span>
+              <span id="phase-hormone-tag" class="mono-kicker">GH PEAK · 70–80%</span>
+            </div>
+            <h3 id="phase-detail-title" class="phase-title">夜間慢波深睡：生長激素的黃金夜班</h3>
+            <p id="phase-detail-desc" class="phase-desc">
+              大腦腦下垂體前葉並不是全天候平均分泌生長激素，而是以脈衝形式大量釋放。孩子入睡後約 60 至 90 分鐘進入第一波最深沉的慢波睡眠期，這段時間若已經熟睡且血糖穩定，生長激素濃度會迅速衝上全日最高峰，促使肝臟合成 IGF-1 並帶動生長板軟骨細胞分裂。
+            </p>
+            <div class="phase-action-box">
+              <span class="phase-action-label">偵探行動指令</span>
+              <div id="phase-detail-action">學齡兒童建議最晚於 21:30–22:00 前熄燈躺平，確保 22:30 前已真正進入熟睡狀態，每晚睡足 9 至 11 小時。</div>
+            </div>
+            <div class="phase-nav-row">
+              <button type="button" class="btn-outline" onclick="stepClockPhase(-1)">上一個時段</button>
+              <button type="button" class="btn-outline" onclick="stepClockPhase(1)">下一個時段</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Synchronized 24H Hormone Pulse Ribbon -->
+      <div class="hormone-panel">
+        <div class="hormone-header">
+          <div>
+            <span class="zh-kicker">荷爾蒙日夜節律示意圖（00:00 — 24:00）</span>
+            <strong>生長激素（實線）與褪黑激素（虛線）同步追蹤</strong>
+          </div>
+          <span id="ribbon-current-label" class="mono-kicker">ACTIVE · 22:00–02:00</span>
+        </div>
+        <div class="hormone-chart-wrap">
+          <svg id="hormone-ribbon-svg" class="hormone-svg" viewBox="0 0 720 175" role="img" aria-label="24 小時生長激素與褪黑激素分泌趨勢曲線">
+            <!-- Horizontal gridlines -->
+            <line x1="36" y1="30" x2="700" y2="30" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="36" y1="75" x2="700" y2="75" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="36" y1="120" x2="700" y2="120" stroke="var(--outline-variant)" stroke-width="1"/>
+
+            <!-- Golden night window highlight band (22:00-02:00 split at edges: 00-02 and 22-24) -->
+            <rect x="36" y="18" width="55" height="102" fill="var(--data-2)" fill-opacity="0.1"/>
+            <rect x="645" y="18" width="55" height="102" fill="var(--data-2)" fill-opacity="0.1"/>
+            <!-- Afternoon exercise window (16:00-18:00) -->
+            <rect x="479" y="18" width="55" height="102" fill="var(--data-1)" fill-opacity="0.1"/>
+
+            <!-- Melatonin dashed curve -->
+            <path d="M 36 48 C 75 50, 115 98, 175 112 L 540 112 C 595 106, 635 66, 700 44"
+                  fill="none" stroke="var(--data-1)" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+
+            <!-- Growth Hormone pulse curve (Midnight peak + exercise pulse) -->
+            <path d="M 36 28 C 58 26, 78 72, 110 98 C 140 112, 220 114, 340 112 C 420 112, 465 108, 498 76 C 512 62, 526 92, 550 108 C 595 112, 628 98, 658 46 C 672 28, 686 24, 700 28"
+                  fill="none" stroke="var(--data-2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Direct annotations -->
+            <text x="480" y="54" fill="var(--data-1)" font-family="var(--font-body)" font-size="11" font-weight="600">運動誘發小波峰</text>
+            <text x="580" y="34" fill="var(--data-2)" font-family="var(--font-body)" font-size="11" font-weight="600">夜間 GH 主峰</text>
+
+            <!-- Active cursor line moved by JS -->
+            <g id="ribbon-cursor">
+              <line x1="672" y1="14" x2="672" y2="124" stroke="var(--outline)" stroke-width="1.5"/>
+              <circle cx="672" cy="28" r="4.5" fill="var(--data-2)" stroke="var(--background)" stroke-width="1.5"/>
+            </g>
+
+            <!-- X-axis hour markers -->
+            <g font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">
+              <text x="36" y="142">00:00</text>
+              <text x="202" y="142">06:00</text>
+              <text x="368" y="142">12:00</text>
+              <text x="534" y="142">18:00</text>
+              <text x="694" y="142">24:00</text>
+            </g>
+            <text x="36" y="164" fill="var(--data-2)" font-family="var(--font-body)" font-size="11" font-weight="600">━ 生長激素 (GH) 脈衝</text>
+            <text x="205" y="164" fill="var(--data-1)" font-family="var(--font-body)" font-size="11" font-weight="600">┄ 褪黑激素 (Melatonin)</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         SECTION 02: Four Pillars & Prescriptions
+         ========================================= -->
+    <section id="sec-pillars" class="editorial-section reveal-item">
+      <div class="section-header">
+        <span class="mono-kicker">02 · FOUR PILLARS &amp; PRESCRIPTIONS</span>
+        <h2 class="section-heading">「吃、睡、動、心」四大主軸攻略與精準處方</h2>
+        <p class="prose">身高管理沒有奇蹟偏方，只有四條缺一不可的日常支柱。將抽象的原則轉化為餐桌、臥室、運動場與家庭對話中的具體動作，才能讓遺傳潛力完整發揮。</p>
+      </div>
+
+      <!-- 4 Pillars Grid -->
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <div class="pillar-head">
+            <h3 class="pillar-title">01 吃・建材與開關</h3>
+            <span class="pillar-index">NUTRITION</span>
+          </div>
+          <p class="pillar-lead">補對「蛋白質＋鈣＋維生素 D＋鋅」，同時守住血糖平穩</p>
+          <ul class="pillar-list">
+            <li><strong>骨骼基質靠蛋白：</strong>雞蛋、魚肉、豆腐、毛豆與乳品提供必須胺基酸，能刺激肝臟生成 IGF-1，是長高的核心建材。</li>
+            <li><strong>礦物質化靠高鈣：</strong>鈣質搭配維生素 D 才能有效沉積進骨骼，建立骨本並撐起身高。</li>
+            <li><strong>避開隱藏殺手：</strong>含糖飲料會讓血糖急升並壓抑生長激素分泌；油炸食物則易使體脂上升，加速骨齡超前。</li>
+          </ul>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-head">
+            <h3 class="pillar-title">02 睡・夜班黃金期</h3>
+            <span class="pillar-index">SLEEP RHYTHM</span>
+          </div>
+          <p class="pillar-lead">在 22:00 前進入熟睡，讓慢波深睡接管生長激素脈衝</p>
+          <ul class="pillar-list">
+            <li><strong>搶攻 22:00–02:00：</strong>入睡後約 1 小時進入第一波深層熟睡，是全日生長激素分泌最旺盛的時段。</li>
+            <li><strong>睡前 1 小時無藍光：</strong>手機與平板藍光會欺騙大腦以為仍是白天，抑制褪黑激素，大幅延後入睡時間。</li>
+            <li><strong>睡前 2 小時不吃消夜：</strong>維持夜間低胰島素狀態，避免過高血糖阻礙生長激素正常釋放。</li>
+          </ul>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-head">
+            <h3 class="pillar-title">03 動・縱向物理刺激</h3>
+            <span class="pillar-index">MOVEMENT</span>
+          </div>
+          <p class="pillar-lead">垂直跳躍給予生長板微幅應力，並順便收穫日照維生素 D</p>
+          <ul class="pillar-list">
+            <li><strong>選對垂直衝擊運動：</strong>跳繩、籃球、羽球、排球、開合跳與摸高跳，能給長骨兩端適度機械刺激。</li>
+            <li><strong>達到微喘與流汗：</strong>每週至少 5 天、每次 30–60 分鐘中高強度運動，運動後可誘發額外的生長激素波峰。</li>
+            <li><strong>戶外日照加乘：</strong>白天戶外活動 15–20 分鐘不擦防曬，促進皮膚合成維生素 D3。</li>
+          </ul>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-head">
+            <h3 class="pillar-title">04 心・減壓與安全感</h3>
+            <span class="pillar-index">MINDSET</span>
+          </div>
+          <p class="pillar-lead">降低慢性壓力荷爾蒙「皮質醇」，別讓焦慮偷走身高</p>
+          <ul class="pillar-list">
+            <li><strong>皮質醇的拮抗效應：</strong>長期課業高壓、責備或家庭衝突會拉高皮質醇，直接壓抑生長激素與 IGF-1 作用。</li>
+            <li><strong>停止同儕身高比較：</strong>每個孩子的青春期啟動時間不同，過度比較只會讓親子都陷入無效焦慮。</li>
+            <li><strong>溫柔的睡前儀式：</strong>睡前 15 分鐘的共讀或聊天，能穩定自律神經，是進入深層睡眠最好的鑰匙。</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Prescription Sub-module A: Nutrition -->
+      <div class="prescription-block">
+        <span class="zh-kicker">處方細節 A｜營養處方與食材紅綠燈</span>
+        <h3 class="section-heading">分齡每日營養基準：先選對年齡段，查看鈣質與蛋白目標</h3>
+        <p class="prose">依照衛生福利部國民健康署《國人膳食營養素參考攝取量》，不同成長階段的鈣質與蛋白需求各有標準。點擊下方年齡切換實際建議量：</p>
+
+        <div class="age-switcher" role="group" aria-label="年齡分期營養建議切換">
+          <button type="button" class="age-btn is-active" data-age="stage1" onclick="switchAgeStage('stage1')">7–9 歲學齡期</button>
+          <button type="button" class="age-btn" data-age="stage2" onclick="switchAgeStage('stage2')">10–12 歲青春前驅</button>
+          <button type="button" class="age-btn" data-age="stage3" onclick="switchAgeStage('stage3')">13–18 歲青春期</button>
+        </div>
+
+        <div class="rx-metrics-row" aria-live="polite">
+          <div class="rx-tile">
+            <span class="mono-kicker">CALCIUM TARGET</span>
+            <div id="rx-calcium" class="rx-tile-val tabular-num">800 mg</div>
+            <div id="rx-calcium-note" class="rx-tile-note">約早晚各 1 杯 240 ml 鮮乳＋一份板豆腐或深綠蔬菜</div>
+          </div>
+          <div class="rx-tile">
+            <span class="mono-kicker">PROTEIN SERVINGS</span>
+            <div id="rx-protein" class="rx-tile-val tabular-num">4–5 份</div>
+            <div id="rx-protein-note" class="rx-tile-note">1 份約＝1 顆蛋／半盒嫩豆腐／1 兩瘦肉或魚肉</div>
+          </div>
+          <div class="rx-tile">
+            <span class="mono-kicker">VITAMIN D + SUN</span>
+            <div id="rx-vitd" class="rx-tile-val tabular-num">400 IU / 15 分</div>
+            <div id="rx-vitd-note" class="rx-tile-note">每日上午或傍晚戶外日照 15–20 分鐘（曝露手臂小腿）</div>
+          </div>
+          <div class="rx-tile">
+            <span class="mono-kicker">SLEEP TARGET</span>
+            <div id="rx-sleep" class="rx-tile-val tabular-num">9–11 小時</div>
+            <div id="rx-sleep-note" class="rx-tile-note">建議最晚 21:30 準備上床，確保穩定進入深層睡眠</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th>營養類別</th>
+                <th>綠燈推薦食材（日常優先選擇）</th>
+                <th>紅燈干擾食物（應盡量避開）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>高鈣與骨骼建材</strong><br><span class="tag-good">每日必備</span></td>
+                <td>鮮乳、無糖優酪乳、起司、傳統板豆腐、小方豆干、黑芝麻、吻仔魚、芥藍與莧菜</td>
+                <td>含糖調味乳、奶茶（含糖與草酸/單寧易干擾鈣吸收）、碳酸汽水（高磷加速鈣流失）</td>
+              </tr>
+              <tr>
+                <td><strong>優質蛋白與鋅</strong><br><span class="tag-good">促 IGF-1</span></td>
+                <td>水煮蛋、毛豆、鮭魚、鯖魚（兼補維生素 D）、去皮雞腿肉、瘦豬紅肉、南瓜籽</td>
+                <td>香腸、熱狗、雞塊、培根等高脂加工肉品（飽和脂肪過高且蛋白質密度低）</td>
+              </tr>
+              <tr>
+                <td><strong>點心與補品原則</strong><br><span class="tag-caution">謹慎把關</span></td>
+                <td>無糖豆漿、水煮玉米、毛豆莢、原味堅果一小把、當季原型水果</td>
+                <td>手搖含糖飲、炸雞薯條、洋芋片、含咖啡因茶飲、<strong>來路不明或過早使用之轉骨偏方</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Prescription Sub-module B: Exercise -->
+      <div class="prescription-block">
+        <span class="zh-kicker">處方細節 B｜運動處方 FITT 四維度</span>
+        <h3 class="section-heading">不只是「有動就好」：給生長板的精準運動處方</h3>
+        <p class="prose">散步雖然健康，但對刺激骨骺板軟骨細胞增生力道有限。有效促進身高的運動需符合 <strong>FITT 原則</strong>（頻率、強度、時間、類型），建議親子這樣搭配：</p>
+
+        <div class="fitt-grid">
+          <div class="rx-tile">
+            <span class="mono-kicker">FREQUENCY 頻率</span>
+            <div class="rx-tile-val tabular-num">每週 ≥ 5 天</div>
+            <div class="rx-tile-note">規律累積優於週末一次暴衝式運動，避免運動傷害</div>
+          </div>
+          <div class="rx-tile">
+            <span class="mono-kicker">INTENSITY 強度</span>
+            <div class="rx-tile-val">微喘出汗</div>
+            <div class="rx-tile-note">心跳明顯加速、可簡短說話但無法順暢唱歌的中高強度</div>
+          </div>
+          <div class="rx-tile">
+            <span class="mono-kicker">TIME 時間</span>
+            <div class="rx-tile-val tabular-num">30–60 分</div>
+            <div class="rx-tile-note">若以跳繩為主，可分組累積每日 500–1,000 下</div>
+          </div>
+          <div class="rx-tile">
+            <span class="mono-kicker">TYPE 類型</span>
+            <div class="rx-tile-val">縱向跳躍</div>
+            <div class="rx-tile-note">跳繩、籃球、羽球、排球、摸高跳、游泳；避開過重負重</div>
+          </div>
+        </div>
+
+        <div class="workout-flow">
+          <div class="flow-step">
+            <span class="mono-kicker">01 · WARM-UP 5 MIN</span>
+            <strong>動態關節暖身</strong>
+            <p class="prose" style="margin-top: var(--space-xs); font-size: 0.9rem;">轉動腳踝與膝關節、原地高抬腿與手臂大畫圈，喚醒肌腱彈性。</p>
+          </div>
+          <div class="flow-step">
+            <span class="mono-kicker">02 · VERTICAL JUMP 20–30 MIN</span>
+            <strong>主軸縱向刺激</strong>
+            <p class="prose" style="margin-top: var(--space-xs); font-size: 0.9rem;">跳繩（分組 200 下 × 3–5 組）、親子投籃摸高或羽球跑跳；落地膝蓋微彎緩衝。</p>
+          </div>
+          <div class="flow-step">
+            <span class="mono-kicker">03 · COOL-DOWN 5 MIN</span>
+            <strong>伸展與補水</strong>
+            <p class="prose" style="margin-top: var(--space-xs); font-size: 0.9rem;">拉伸小腿腓腸肌、大腿前側與脊椎伸展，補充白開水代替運動含糖飲料。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         SECTION 03: Interactive Parent-Child Checklist
+         ========================================= -->
+    <section id="sec-checklist" class="editorial-section reveal-item">
+      <div class="section-header">
+        <span class="mono-kicker">03 · DAILY SELF-CHECKLIST</span>
+        <h2 class="section-heading">親子日常自我檢核清單：今天完成了幾項偵探任務？</h2>
+        <p class="prose">現在就和孩子一起點選今天做到的項目（系統會自動記錄在手冊裡）。不用追求一天滿分，只要先找出最容易微調的那一欄，明天試著多亮起一格綠燈。</p>
+      </div>
+
+      <!-- Progress Summary -->
+      <div class="checklist-summary" aria-live="polite">
+        <div class="progress-header">
+          <div>
+            <span class="mono-kicker">TODAY'S PROGRESS</span>
+            <div id="checklist-score-text" class="washi-value tabular-num" style="margin-bottom: 0;">已完成 0 / 12 項</div>
+          </div>
+          <span id="checklist-percent-tag" class="mono-kicker tabular-num">0% COMPLETE</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="checklist-progressbar">
+          <div id="checklist-progress-fill" class="progress-fill"></div>
+        </div>
+        <div class="pillar-badges-row">
+          <span id="badge-eat" class="pillar-score-chip tabular-num">吃 0 / 3</span>
+          <span id="badge-sleep" class="pillar-score-chip tabular-num">睡 0 / 3</span>
+          <span id="badge-move" class="pillar-score-chip tabular-num">動 0 / 3</span>
+          <span id="badge-mind" class="pillar-score-chip tabular-num">心 0 / 3</span>
+        </div>
+        <p id="checklist-coach-note" class="coach-note">尚未開始勾選。試著從下方先點選「今日已經做到的 1 至 2 項習慣」，觀察四大主軸的平衡狀態。</p>
+      </div>
+
+      <!-- 4-Pillar Checklist Groups -->
+      <div class="checklist-groups" id="checklist-container">
+        <!-- Rendered cleanly by JS and bound with accessible role="checkbox" buttons -->
+      </div>
+
+      <div class="checklist-actions">
+        <button type="button" class="btn-primary" onclick="exportChecklist()">匯出檢核紀錄 (.txt)</button>
+        <button type="button" class="btn-outline" id="reset-checklist-btn" onclick="resetChecklist(this)">重設全部勾選</button>
+        <span id="checklist-feedback" class="status-feedback" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <!-- =========================================
+         SECTION 04: Red-Flag Clinical Alerts & Estimator
+         ========================================= -->
+    <section id="sec-alerts" class="editorial-section reveal-item">
+      <div class="section-header">
+        <span class="mono-kicker">04 · CLINICAL RED FLAGS &amp; ESTIMATOR</span>
+        <h2 class="section-heading">兒童內分泌科就醫紅燈警訊：何時該帶孩子找專科醫師？</h2>
+        <p class="prose">日常作息調整能幫助孩子發揮應有潛力，但若出現以下「病理性或內分泌訊號」，代表可能存在生長激素缺乏、甲狀腺異常或性早熟導致骨齡超前等問題，應把握生長板尚未閉合的黃金時間，至<strong>兒童內分泌暨遺傳科</strong>評估。</p>
+      </div>
+
+      <div class="redflag-grid">
+        <article class="redflag-card">
+          <span class="redflag-tag">RED FLAG 01 · PERCENTILE</span>
+          <h3 class="redflag-title">身高低於第 3 百分位</h3>
+          <p class="redflag-body">身高持續落在衛福部同性別、同年齡生長曲線的第 3 百分位以下（意即 100 位同齡孩子中排在最後 3 位），即使父母不算高也建議先由專科確認骨齡與生理狀態。</p>
+        </article>
+
+        <article class="redflag-card">
+          <span class="redflag-tag">RED FLAG 02 · GROWTH VELOCITY</span>
+          <h3 class="redflag-title">學齡期一年長不到 4 公分</h3>
+          <p class="redflag-body">4 歲至青春期前，正常每年應穩定長高 4 至 6 公分。若<strong>連續一年成長少於 4 公分</strong>，或身高曲線往下跨越兩條主要百分位線，是明確的就醫警訊。</p>
+        </article>
+
+        <article class="redflag-card">
+          <span class="redflag-tag">RED FLAG 03 · PRECOCIOUS PUBERTY</span>
+          <h3 class="redflag-title">第二性徵過早報到（性早熟）</h3>
+          <p class="redflag-body"><strong>女生 8 歲前</strong>出現胸部發育硬塊、陰毛，或 <strong>10 歲前</strong>初經來潮；<strong>男生 9 歲前</strong>出現睪丸變大（長徑 ≥ 2.5 公分）、陰莖增長或變聲，恐使骨齡加速而提早停止長高。</p>
+        </article>
+
+        <article class="redflag-card">
+          <span class="redflag-tag">RED FLAG 04 · SUDDEN SURGE</span>
+          <h3 class="redflag-title">短期突然暴衝或與遺傳落差過大</h3>
+          <p class="redflag-body">原本矮小卻突然半年內長高超過 4 至 5 公分，常是性早熟「先長後停」的前兆；此外，若預估成年身高顯著低於父母遺傳靶身高，也應及早追蹤。</p>
+        </article>
+      </div>
+
+      <!-- Target Height & Growth Velocity Quick Estimator -->
+      <div class="estimator-panel">
+        <span class="zh-kicker">實用工具｜遺傳靶身高（Target Height）與年成長速率試算</span>
+        <h3 class="section-heading" style="font-size: 1.35rem;">輸入父母身高與近一年成長公分數，立刻對照臨床基準</h3>
+        <p class="prose" style="margin-top: var(--space-xs); font-size: 0.92rem;">目前顯示為參考範例數值（父 173 cm、母 160 cm、年增 5.2 cm），請依家庭實際數字調整：</p>
+
+        <div class="estimator-grid">
+          <div class="input-stack">
+            <div class="field-group">
+              <span class="field-label">孩子性別</span>
+              <div class="sex-toggle" role="group" aria-label="孩子性別選擇">
+                <button type="button" class="sex-btn is-active" id="sex-boy" onclick="setChildSex('boy')">男孩</button>
+                <button type="button" class="sex-btn" id="sex-girl" onclick="setChildSex('girl')">女孩</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="input-father">父親身高 (cm)</label>
+              <div class="slider-number-row">
+                <input type="range" id="slider-father" min="145" max="200" step="0.5" value="173" oninput="syncFatherFromSlider(this.value)">
+                <input type="number" id="input-father" min="145" max="200" step="0.5" value="173" oninput="syncFatherFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="input-mother">母親身高 (cm)</label>
+              <div class="slider-number-row">
+                <input type="range" id="slider-mother" min="135" max="190" step="0.5" value="160" oninput="syncMotherFromSlider(this.value)">
+                <input type="number" id="input-mother" min="135" max="190" step="0.5" value="160" oninput="syncMotherFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="input-rate">近 12 個月長高幅度 (cm／年)</label>
+              <div class="slider-number-row">
+                <input type="range" id="slider-rate" min="1" max="12" step="0.1" value="5.2" oninput="syncRateFromSlider(this.value)">
+                <input type="number" id="input-rate" min="1" max="12" step="0.1" value="5.2" oninput="syncRateFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div class="estimator-output" aria-live="polite">
+            <div class="est-result-row">
+              <span class="mono-kicker">GENETIC TARGET HEIGHT</span>
+              <div id="est-target-main" class="est-big tabular-num">173.0 cm</div>
+              <div id="est-target-range" class="washi-note tabular-num">遺傳靶身高常態區間（±7.5 cm）：165.5 – 180.5 cm</div>
+              <p class="prose" style="font-size: 0.84rem; margin-top: var(--space-xs);">後天「吃、睡、動、心」的節律管理，決定孩子落在區間上緣或下緣。</p>
+            </div>
+            <div class="est-result-row">
+              <span class="mono-kicker">ANNUAL GROWTH VELOCITY CHECK</span>
+              <div id="est-rate-val" class="est-big tabular-num">5.2 cm / 年</div>
+              <span id="est-rate-badge" class="rate-status is-ok">穩健成長節奏（符合 4–6 cm 基準）</span>
+              <p id="est-rate-desc" class="prose" style="font-size: 0.86rem; margin-top: var(--space-xs);">若尚未進入青春期，每年穩定增加 4 至 6 公分屬於理想發育速度，請持續維持作息並每半年量測紀錄。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clinic Visit Prep -->
+      <div class="clinic-prep">
+        <span class="zh-kicker">就醫前準備清單｜讓門診評估更有效率</span>
+        <strong>若符合任一紅燈警訊，建議掛號「兒童內分泌暨遺傳科」，並攜帶以下三項資料：</strong>
+        <ol class="prep-list">
+          <li><strong>歷年身高體重紀錄：</strong>整理過去 1 至 2 年的學校健康檢查單或寶寶手冊，幫助醫師畫出連續生長曲線斜率。</li>
+          <li><strong>第二性徵與作息觀察：</strong>紀錄孩子何時開始出現胸部微痛、體味改變、變聲或冒痘，以及平日就寢時間。</li>
+          <li><strong>家族發育史：</strong>父母雙方的實際身高，以及父母當年青春期是否屬於較早或較晚抽高（晚熟體質）。</li>
+        </ol>
+      </div>
+    </section>
+
+    <footer class="editorial-footer">
+      <p><strong>成長偵探工作坊・發育特刊數位版</strong>｜內容依據兒童內分泌科臨床衛教共識與衛生福利部國民健康署《國人膳食營養素參考攝取量》編整，供親子日常健康促進與就醫警訊辨識參考，無法取代專業醫師門診診斷。</p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================
+    // 1. Data Definitions (Backtick literals)
+    // =========================================
+    const CLOCK_PHASES = [
+      {
+        id: 0,
+        startHour: 6.5,
+        endHour: 8.5,
+        midHour: 7.5,
+        timeLabel: `06:30–08:00`,
+        shortName: `晨光與早餐`,
+        colorVar: `var(--data-4)`,
+        hormoneTag: `CORTISOL WAKE · 日間校準`,
+        title: `晨光喚醒節律：高蛋白＋高鈣啟動日間代謝`,
+        desc: `早晨太陽光進入視網膜後，會通知大腦視交叉上核停止分泌褪黑激素，皮質醇自然升起喚醒清醒度與活力。此時搭配一份富含優質蛋白質與鈣質的早餐，能穩定上午血糖並啟動骨骼日照代謝週期。`,
+        action: `起床後拉開窗簾迎接自然光；早餐來一杯鮮乳（或無糖豆漿）配水煮蛋、全麥吐司或地瓜，避免空腹喝含糖紅茶或只吃精緻甜麵包。`,
+        isPeak: false
+      },
+      {
+        id: 1,
+        startHour: 10.0,
+        endHour: 15.5,
+        midHour: 12.75,
+        timeLabel: `10:00–15:30`,
+        shortName: `課間與日照`,
+        colorVar: `var(--data-1)`,
+        hormoneTag: `VITAMIN D · 戶外合成`,
+        title: `打破久坐循環：課間伸展與日光維生素 D`,
+        desc: `長時間坐在課桌前容易讓脊椎與骨盆承受持續靜態壓力。利用白天課間走出教室活動與日照 15 分鐘，不只能幫助皮膚合成促進鈣吸收的維生素 D3，也能保持神經專注力。`,
+        action: `下課主動起身到走廊或操場走動跳躍；午餐確保攝取深色蔬菜與豆魚蛋肉類，口渴以白開水替代含糖飲料。`,
+        isPeak: false
+      },
+      {
+        id: 2,
+        startHour: 16.0,
+        endHour: 18.0,
+        midHour: 17.0,
+        timeLabel: `16:00–18:00`,
+        shortName: `黃金跳躍窗`,
+        colorVar: `var(--data-1)`,
+        hormoneTag: `EXERCISE GH PULSE · 生長板刺激`,
+        title: `傍晚體能高峰：縱向跳躍喚醒生長板`,
+        desc: `下午四點到六點左右，人體體溫與肌肉彈性處於全日最佳狀態。此時進行跳繩、籃球或羽球等垂直衝擊運動，能對下肢長骨兩端生長板產生溫和的機械應力，並於運動後誘發一波額外的生長激素分泌。`,
+        action: `安排 30 至 60 分鐘戶外跳繩（500–1000 下可分組完成）、籃球或跑步，達到微喘流汗程度，並提醒孩子落地時膝蓋微彎緩衝。`,
+        isPeak: false
+      },
+      {
+        id: 3,
+        startHour: 18.5,
+        endHour: 20.0,
+        midHour: 19.25,
+        timeLabel: `18:30–20:00`,
+        shortName: `晚餐與停食`,
+        colorVar: `var(--data-4)`,
+        hormoneTag: `LOW INSULIN PREP · 血糖回穩`,
+        title: `均衡晚餐與關門時間：替夜間低胰島素鋪路`,
+        desc: `胰島素與生長激素在夜間是互相牽制的關係。如果晚餐太晚吃，或睡前吃進高糖、高澱粉消夜，血液中偏高的血糖與胰島素會直接抑制夜間生長激素的正常脈衝分泌。`,
+        action: `晚餐補足蛋白質與高鈣豆腐、魚類或深綠蔬菜；最晚於睡前 2 小時結束進食，之後只補充少量溫開水。`,
+        isPeak: false
+      },
+      {
+        id: 4,
+        startHour: 20.5,
+        endHour: 21.8,
+        midHour: 21.15,
+        timeLabel: `20:30–21:30`,
+        shortName: `降光與收心`,
+        colorVar: `var(--on-surface-variant)`,
+        hormoneTag: `MELATONIN RISE · 減壓降皮質醇`,
+        title: `藍光退場與降壓儀式：讓褪黑激素順利爬升`,
+        desc: `螢幕發出的藍光會抑制大腦松果體分泌褪黑激素，而臨睡前的責備或高張力趕功課則會讓壓力荷爾蒙「皮質醇」飆高。保持室內燈光微暖並進行低刺激活動，能大幅縮短入睡所需時間。`,
+        action: `睡前 1 小時全家一起放下手機與平板；改以伸展拉筋、輕鬆共讀或親子聊聊天作為睡前收心儀式。`,
+        isPeak: false
+      },
+      {
+        id: 5,
+        startHour: 22.0,
+        endHour: 26.0,
+        midHour: 23.8,
+        timeLabel: `22:00–02:00`,
+        shortName: `深睡夜班車`,
+        colorVar: `var(--data-2)`,
+        hormoneTag: `GH PEAK · 70–80%`,
+        title: `夜間慢波深睡：生長激素的黃金夜班`,
+        desc: `大腦腦下垂體前葉並不是全天候平均分泌生長激素，而是以脈衝形式大量釋放。孩子入睡後約 60 至 90 分鐘進入第一波最深沉的慢波睡眠期，這段時間若已經熟睡且血糖穩定，生長激素濃度會迅速衝上全日最高峰，促使肝臟合成 IGF-1 並帶動生長板軟骨細胞分裂。`,
+        action: `學齡兒童建議最晚於 21:30–22:00 前熄燈躺平，確保 22:30 前已真正進入熟睡狀態，每晚睡足 9 至 11 小時。`,
+        isPeak: true
+      }
+    ];
+
+    const AGE_STAGES = {
+      stage1: {
+        calcium: `800 mg`,
+        calciumNote: `約早晚各 1 杯 240 ml 鮮乳＋一份板豆腐或深綠蔬菜`,
+        protein: `4–5 份`,
+        proteinNote: `1 份約＝1 顆雞蛋／半盒嫩豆腐／約 35 克魚肉或瘦肉`,
+        vitd: `400 IU / 15 分`,
+        vitdNote: `每日上午或傍晚戶外日照 15–20 分鐘（曝露手臂小腿）`,
+        sleep: `9–11 小時`,
+        sleepNote: `建議最晚 21:30 準備上床，確保穩定進入深層睡眠`
+      },
+      stage2: {
+        calcium: `1,000 mg`,
+        calciumNote: `早晚各 1 杯鮮乳外，建議多搭無糖優格、黑芝麻或小魚乾`,
+        protein: `5–6 份`,
+        proteinNote: `準備銜接青春期加速期，三餐皆須有明確掌心大小蛋白來源`,
+        vitd: `400 IU / 20 分`,
+        vitdNote: `戶外運動同時補充日光合成維生素 D3，協助鈣質沉積`,
+        sleep: `9–10 小時`,
+        sleepNote: `課業量增加仍應守住 22:00 前熄燈就寢底線`
+      },
+      stage3: {
+        calcium: `1,200 mg`,
+        calciumNote: `一生骨骼儲備黃金期，每日 2 杯乳品＋高鈣豆製品不可省`,
+        protein: `6–8 份`,
+        proteinNote: `青春期抽高高峰需求倍增，搭配鮭魚、雞胸與豆腐補足胺基酸`,
+        vitd: `400 IU / 20 分`,
+        vitdNote: `結合戶外球類運動日照，避免熬夜與含糖飲干擾荷爾蒙`,
+        sleep: `8–10 小時`,
+        sleepNote: `盡量維持規律作息，避免假日暴睡補眠打亂生理時鐘`
+      }
+    };
+
+    const CHECKLIST_GROUPS = [
+      {
+        key: `eat`,
+        title: `01 吃・營養處方`,
+        items: [
+          { id: `eat_1`, text: `每天喝足 1.5–2 杯鮮乳或等量高鈣食物（板豆腐、黑芝麻、小魚乾）` },
+          { id: `eat_2`, text: `三餐均有足量優質蛋白質（蛋、豆、魚、瘦肉），不偏食挑食` },
+          { id: `eat_3`, text: `今日完全避開含糖手搖飲、汽水與高油炸零食點心` }
+        ]
+      },
+      {
+        key: `sleep`,
+        title: `02 睡・深睡時鐘`,
+        items: [
+          { id: `sleep_1`, text: `晚上 21:30–22:00 前熄燈躺平，把握 22:00–02:00 生長激素高峰` },
+          { id: `sleep_2`, text: `睡前 1 小時關閉手機、平板與電視，不讓藍光抑制褪黑激素` },
+          { id: `sleep_3`, text: `睡前 2 小時結束進食，不吃高糖或高油消夜維持低胰島素` }
+        ]
+      },
+      {
+        key: `move`,
+        title: `03 動・縱向刺激`,
+        items: [
+          { id: `move_1`, text: `今日累積 30 分鐘以上中高強度運動（達到微喘、心跳加速出汗）` },
+          { id: `move_2`, text: `包含垂直跳躍或全身伸展項目（跳繩、籃球、羽球、排球、游泳）` },
+          { id: `move_3`, text: `白天曾到戶外接觸自然日光 15–20 分鐘，幫助合成維生素 D` }
+        ]
+      },
+      {
+        key: `mind`,
+        title: `04 心・減壓支持`,
+        items: [
+          { id: `mind_1`, text: `對話不用「別人長多高」比較，改以肯定日常好習慣取代焦慮` },
+          { id: `mind_2`, text: `保留一段無壓力的睡前談心、閱讀或放鬆儀式，穩定情緒與皮質醇` },
+          { id: `mind_3`, text: `在作息與課業節奏中留有適度留白，讓孩子身心獲得充分修復` }
+        ]
+      }
+    ];
+
+    // =========================================
+    // 2. Application State
+    // =========================================
+    const appState = {
+      activePhase: 5,
+      ageStage: `stage1`,
+      checkedIds: [],
+      sex: `boy`,
+      fatherCm: 173,
+      motherCm: 160,
+      annualRate: 5.2
+    };
+
+    // =========================================
+    // 3. Navigation & Reveal Observer
+    // =========================================
+    function jumpToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function initScrollReveal() {
+      const items = document.querySelectorAll('.reveal-item');
+      if (!items.length) return;
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      items.forEach(function (el) { observer.observe(el); });
+    }
+
+    // =========================================
+    // 4. Interactive 24H Growth Clock
+    // =========================================
+    function polarToCartesian(cx, cy, r, hourVal) {
+      // 00:00 at top (-90 deg), 24h full circle = 15 deg per hour
+      const angleDeg = (hourVal * 15) - 90;
+      const angleRad = (angleDeg * Math.PI) / 180;
+      return {
+        x: cx + r * Math.cos(angleRad),
+        y: cy + r * Math.sin(angleRad)
+      };
+    }
+
+    function describeArc(cx, cy, r, startHour, endHour) {
+      const start = polarToCartesian(cx, cy, r, startHour);
+      const end = polarToCartesian(cx, cy, r, endHour);
+      const diff = endHour - startHour;
+      const largeArcFlag = diff > 12 ? 1 : 0;
+      return [
+        `M`, start.x.toFixed(2), start.y.toFixed(2),
+        `A`, r, r, 0, largeArcFlag, 1, end.x.toFixed(2), end.y.toFixed(2)
+      ].join(` `);
+    }
+
+    function buildClockGeometry() {
+      const arcsLayer = document.getElementById(`clock-arcs-layer`);
+      const ticksLayer = document.getElementById(`clock-ticks-layer`);
+      if (!arcsLayer || !ticksLayer) return;
+
+      // Clear layers
+      arcsLayer.innerHTML = ``;
+      ticksLayer.innerHTML = ``;
+
+      // Draw 24-hour tick marks & major labels (00, 06, 12, 18)
+      for (let h = 0; h < 24; h++) {
+        const isMajor = h % 6 === 0;
+        const innerR = isMajor ? 102 : 107;
+        const outerR = 113;
+        const p1 = polarToCartesian(180, 180, innerR, h);
+        const p2 = polarToCartesian(180, 180, outerR, h);
+
+        const tick = document.createElementNS(`http://www.w3.org/2000/svg`, `line`);
+        tick.setAttribute(`x1`, p1.x.toFixed(2));
+        tick.setAttribute(`y1`, p1.y.toFixed(2));
+        tick.setAttribute(`x2`, p2.x.toFixed(2));
+        tick.setAttribute(`y2`, p2.y.toFixed(2));
+        tick.setAttribute(`stroke`, isMajor ? `var(--outline)` : `var(--outline-variant)`);
+        tick.setAttribute(`stroke-width`, isMajor ? `1.5` : `1`);
+        ticksLayer.appendChild(tick);
+
+        if (isMajor) {
+          const lp = polarToCartesian(180, 180, 160, h);
+          const label = document.createElementNS(`http://www.w3.org/2000/svg`, `text`);
+          label.setAttribute(`x`, lp.x.toFixed(2));
+          label.setAttribute(`y`, (lp.y + 4).toFixed(2));
+          label.setAttribute(`text-anchor`, `middle`);
+          label.setAttribute(`fill`, `var(--on-surface-variant)`);
+          label.setAttribute(`font-family`, `var(--font-label)`);
+          label.setAttribute(`font-size`, `11`);
+          label.textContent = (h < 10 ? `0` + h : `` + h) + `:00`;
+          ticksLayer.appendChild(label);
+        }
+      }
+
+      // Draw clickable phase arcs on r=130
+      CLOCK_PHASES.forEach(function (phase, idx) {
+        const path = document.createElementNS(`http://www.w3.org/2000/svg`, `path`);
+        path.setAttribute(`d`, describeArc(180, 180, 129, phase.startHour, phase.endHour));
+        path.setAttribute(`fill`, `none`);
+        path.setAttribute(`stroke`, phase.colorVar);
+        path.setAttribute(`stroke-width`, `16`);
+        path.setAttribute(`stroke-linecap`, `butt`);
+        path.setAttribute(`class`, `clock-arc`);
+        path.setAttribute(`data-phase-arc`, String(idx));
+        path.setAttribute(`role`, `button`);
+        path.setAttribute(`tabindex`, `0`);
+        path.setAttribute(`aria-label`, `${phase.timeLabel} ${phase.shortName}`);
+        path.addEventListener(`click`, function () {
+          selectClockPhase(idx);
+        });
+        path.addEventListener(`keydown`, function (e) {
+          if (e.key === `Enter` || e.key === ` `) {
+            e.preventDefault();
+            selectClockPhase(idx);
+          }
+        });
+        arcsLayer.appendChild(path);
+      });
+    }
+
+    function selectClockPhase(index) {
+      const safeIdx = ((index % CLOCK_PHASES.length) + CLOCK_PHASES.length) % CLOCK_PHASES.length;
+      appState.activePhase = safeIdx;
+      const phase = CLOCK_PHASES[safeIdx];
+
+      // Update arc highlight
+      const arcs = document.querySelectorAll(`[data-phase-arc]`);
+      arcs.forEach(function (arc) {
+        const idx = Number(arc.getAttribute(`data-phase-arc`));
+        if (idx === safeIdx) {
+          arc.setAttribute(`stroke-width`, `22`);
+          arc.setAttribute(`opacity`, `1`);
+        } else {
+          arc.setAttribute(`stroke-width`, `14`);
+          arc.setAttribute(`opacity`, `0.55`);
+        }
+      });
+
+      // Update needle position
+      const needle = document.getElementById(`clock-needle`);
+      if (needle) {
+        const normHour = phase.midHour >= 24 ? phase.midHour - 24 : phase.midHour;
+        const deg = normHour * 15;
+        needle.setAttribute(`transform`, `rotate(${deg} 180 180)`);
+      }
+
+      // Update center SVG labels
+      const cTime = document.getElementById(`clock-center-time`);
+      const cTitle = document.getElementById(`clock-center-title`);
+      if (cTime) cTime.textContent = phase.timeLabel;
+      if (cTitle) {
+        cTitle.textContent = phase.shortName;
+        cTitle.setAttribute(`fill`, phase.isPeak ? `var(--tertiary)` : `var(--on-surface)`);
+      }
+
+      // Update pill buttons
+      const pills = document.querySelectorAll(`.phase-btn`);
+      pills.forEach(function (btn) {
+        const pIdx = Number(btn.getAttribute(`data-phase`));
+        btn.classList.toggle(`is-active`, pIdx === safeIdx);
+      });
+
+      // Update detail card
+      const card = document.getElementById(`phase-detail-card`);
+      const badge = document.getElementById(`phase-time-badge`);
+      const hTag = document.getElementById(`phase-hormone-tag`);
+      const dTitle = document.getElementById(`phase-detail-title`);
+      const dDesc = document.getElementById(`phase-detail-desc`);
+      const dAct = document.getElementById(`phase-detail-action`);
+
+      if (card) card.classList.toggle(`is-peak`, phase.isPeak);
+      if (badge) {
+        badge.textContent = phase.timeLabel;
+        badge.classList.toggle(`is-alert`, phase.isPeak);
+      }
+      if (hTag) hTag.textContent = phase.hormoneTag;
+      if (dTitle) dTitle.textContent = phase.title;
+      if (dDesc) dDesc.textContent = phase.desc;
+      if (dAct) dAct.textContent = phase.action;
+
+      // Update hormone ribbon cursor (0h=36, 24h=700 -> span=664)
+      const normRibbonHour = phase.midHour >= 24 ? 23.5 : phase.midHour;
+      const cursorX = 36 + (normRibbonHour / 24) * 664;
+      const rCursor = document.getElementById(`ribbon-cursor`);
+      const rLabel = document.getElementById(`ribbon-current-label`);
+      if (rCursor) {
+        const line = rCursor.querySelector(`line`);
+        const dot = rCursor.querySelector(`circle`);
+        if (line) {
+          line.setAttribute(`x1`, cursorX.toFixed(1));
+          line.setAttribute(`x2`, cursorX.toFixed(1));
+        }
+        if (dot) {
+          dot.setAttribute(`cx`, cursorX.toFixed(1));
+          const approxY = phase.isPeak ? 28 : (safeIdx === 2 ? 76 : 112);
+          dot.setAttribute(`cy`, String(approxY));
+        }
+      }
+      if (rLabel) rLabel.textContent = `ACTIVE · ${phase.timeLabel}`;
+    }
+
+    function stepClockPhase(delta) {
+      selectClockPhase(appState.activePhase + delta);
+    }
+
+    // =========================================
+    // 5. Nutrition Age Switcher
+    // =========================================
+    function switchAgeStage(stageKey) {
+      const data = AGE_STAGES[stageKey];
+      if (!data) return;
+      appState.ageStage = stageKey;
+
+      const btns = document.querySelectorAll(`.age-btn`);
+      btns.forEach(function (btn) {
+        btn.classList.toggle(`is-active`, btn.getAttribute(`data-age`) === stageKey);
+      });
+
+      const elCa = document.getElementById(`rx-calcium`);
+      const elCaNote = document.getElementById(`rx-calcium-note`);
+      const elPro = document.getElementById(`rx-protein`);
+      const elProNote = document.getElementById(`rx-protein-note`);
+      const elVit = document.getElementById(`rx-vitd`);
+      const elVitNote = document.getElementById(`rx-vitd-note`);
+      const elSlp = document.getElementById(`rx-sleep`);
+      const elSlpNote = document.getElementById(`rx-sleep-note`);
+
+      if (elCa) elCa.textContent = data.calcium;
+      if (elCaNote) elCaNote.textContent = data.calciumNote;
+      if (elPro) elPro.textContent = data.protein;
+      if (elProNote) elProNote.textContent = data.proteinNote;
+      if (elVit) elVit.textContent = data.vitd;
+      if (elVitNote) elVitNote.textContent = data.vitdNote;
+      if (elSlp) elSlp.textContent = data.sleep;
+      if (elSlpNote) elSlpNote.textContent = data.sleepNote;
+    }
+
+    // =========================================
+    // 6. Parent-Child Checklist + Persistence
+    // =========================================
+    function renderChecklist() {
+      const container = document.getElementById(`checklist-container`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      CHECKLIST_GROUPS.forEach(function (group) {
+        const groupEl = document.createElement(`div`);
+        groupEl.className = `check-group`;
+
+        const doneCount = group.items.filter(function (it) {
+          return appState.checkedIds.indexOf(it.id) !== -1;
+        }).length;
+
+        const heading = document.createElement(`h3`);
+        heading.className = `check-group-title`;
+        heading.innerHTML = `<span>${group.title}</span><span class="mono-kicker tabular-num">${doneCount}/${group.items.length}</span>`;
+        groupEl.appendChild(heading);
+
+        const listEl = document.createElement(`div`);
+        listEl.className = `check-list`;
+
+        group.items.forEach(function (item) {
+          const isChecked = appState.checkedIds.indexOf(item.id) !== -1;
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `check-item`;
+          btn.setAttribute(`role`, `checkbox`);
+          btn.setAttribute(`aria-checked`, isChecked ? `true` : `false`);
+          btn.onclick = function () { toggleCheckItem(item.id); };
+
+          const box = document.createElement(`span`);
+          box.className = `check-box`;
+          box.setAttribute(`aria-hidden`, `true`);
+          if (isChecked) {
+            box.innerHTML = `<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+          }
+
+          const txt = document.createElement(`span`);
+          txt.className = `check-text`;
+          txt.textContent = item.text;
+
+          btn.appendChild(box);
+          btn.appendChild(txt);
+          listEl.appendChild(btn);
+        });
+
+        groupEl.appendChild(listEl);
+        container.appendChild(groupEl);
+      });
+
+      updateChecklistSummary();
+    }
+
+    function updateChecklistSummary() {
+      const totalItems = 12;
+      const done = appState.checkedIds.length;
+      const pct = Math.round((done / totalItems) * 100);
+
+      const scoreEl = document.getElementById(`checklist-score-text`);
+      const pctEl = document.getElementById(`checklist-percent-tag`);
+      const barEl = document.getElementById(`checklist-progressbar`);
+      const fillEl = document.getElementById(`checklist-progress-fill`);
+      const coachEl = document.getElementById(`checklist-coach-note`);
+
+      if (scoreEl) scoreEl.textContent = `已完成 ${done} / ${totalItems} 項`;
+      if (pctEl) pctEl.textContent = `${pct}% COMPLETE`;
+      if (barEl) barEl.setAttribute(`aria-valuenow`, String(done));
+      if (fillEl) fillEl.style.width = `${pct}%`;
+
+      const pillarNames = { eat: `吃`, sleep: `睡`, move: `動`, mind: `心` };
+      let lowestKey = `eat`;
+      let lowestCount = 4;
+
+      CHECKLIST_GROUPS.forEach(function (g) {
+        const cnt = g.items.filter(function (it) {
+          return appState.checkedIds.indexOf(it.id) !== -1;
+        }).length;
+        const badge = document.getElementById(`badge-${g.key}`);
+        if (badge) {
+          badge.textContent = `${pillarNames[g.key]} ${cnt} / 3`;
+          badge.classList.toggle(`is-full`, cnt === 3);
+        }
+        if (cnt < lowestCount) {
+          lowestCount = cnt;
+          lowestKey = g.key;
+        }
+      });
+
+      if (coachEl) {
+        if (done === 0) {
+          coachEl.textContent = `尚未開始勾選。試著從下方先點選「今日已經做到的 1 至 2 項習慣」，觀察四大主軸的平衡狀態。`;
+        } else if (done === 12) {
+          coachEl.textContent = `太棒了，今天吃、睡、動、心全部達標！持續把這個節律穩定重複下去，就是給生長板最好的禮物。`;
+        } else if (done >= 8) {
+          coachEl.textContent = `表現非常穩健！目前「${pillarNames[lowestKey]}」這一欄還有微調空間，明天可以試著優先補強這一項。`;
+        } else {
+          coachEl.textContent = `已經踏出第一步！建議明天先從「${pillarNames[lowestKey]}」中挑選最容易實踐的一件小事開始，不必一次追求滿分。`;
+        }
+      }
+    }
+
+    async function toggleCheckItem(id) {
+      const idx = appState.checkedIds.indexOf(id);
+      if (idx === -1) {
+        appState.checkedIds.push(id);
+      } else {
+        appState.checkedIds.splice(idx, 1);
+      }
+      renderChecklist();
+      await persistState();
+    }
+
+    async function resetChecklist(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次確認重設`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設全部勾選`;
+      appState.checkedIds = [];
+      renderChecklist();
+      await persistState();
+      const fb = document.getElementById(`checklist-feedback`);
+      if (fb) fb.textContent = `已重設今日檢核紀錄。`;
+    }
+
+    function exportChecklist() {
+      const lines = [
+        `成長偵探工作坊｜親子日常自我檢核紀錄`,
+        `完成進度：${appState.checkedIds.length} / 12 項`,
+        `----------------------------------------`
+      ];
+      CHECKLIST_GROUPS.forEach(function (g) {
+        lines.push(``);
+        lines.push(`[${g.title}]`);
+        g.items.forEach(function (it) {
+          const mark = appState.checkedIds.indexOf(it.id) !== -1 ? `[v]` : `[ ]`;
+          lines.push(`${mark} ${it.text}`);
+        });
+      });
+      lines.push(``);
+      lines.push(`遺傳靶身高參考：父 ${appState.fatherCm} cm / 母 ${appState.motherCm} cm（年成長率 ${appState.annualRate} cm）`);
+
+      const contentStr = lines.join(`\n`);
+      const fb = document.getElementById(`checklist-feedback`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: contentStr,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `growth-detective-checklist.txt`
+        });
+        if (fb) fb.textContent = `已匯出檢核紀錄檔案。`;
+      } else if (fb) {
+        fb.textContent = `目前預覽環境未開啟檔案下載介面，已將紀錄保存於頁面狀態中。`;
+      }
+    }
+
+    // =========================================
+    // 7. Target Height & Growth Velocity Estimator
+    // =========================================
+    function setChildSex(sex) {
+      appState.sex = sex === `girl` ? `girl` : `boy`;
+      const boyBtn = document.getElementById(`sex-boy`);
+      const girlBtn = document.getElementById(`sex-girl`);
+      if (boyBtn) boyBtn.classList.toggle(`is-active`, appState.sex === `boy`);
+      if (girlBtn) girlBtn.classList.toggle(`is-active`, appState.sex === `girl`);
+      updateEstimator();
+      persistState();
+    }
+
+    function syncFatherFromSlider(val) {
+      const n = parseFloat(val);
+      if (isNaN(n)) return;
+      appState.fatherCm = n;
+      const inp = document.getElementById(`input-father`);
+      if (inp) inp.value = String(n);
+      updateEstimator();
+      persistState();
+    }
+    function syncFatherFromNumber(val) {
+      const n = Math.min(200, Math.max(145, parseFloat(val) || 173));
+      appState.fatherCm = n;
+      const sld = document.getElementById(`slider-father`);
+      if (sld) sld.value = String(n);
+      updateEstimator();
+      persistState();
+    }
+
+    function syncMotherFromSlider(val) {
+      const n = parseFloat(val);
+      if (isNaN(n)) return;
+      appState.motherCm = n;
+      const inp = document.getElementById(`input-mother`);
+      if (inp) inp.value = String(n);
+      updateEstimator();
+      persistState();
+    }
+    function syncMotherFromNumber(val) {
+      const n = Math.min(190, Math.max(135, parseFloat(val) || 160));
+      appState.motherCm = n;
+      const sld = document.getElementById(`slider-mother`);
+      if (sld) sld.value = String(n);
+      updateEstimator();
+      persistState();
+    }
+
+    function syncRateFromSlider(val) {
+      const n = parseFloat(val);
+      if (isNaN(n)) return;
+      appState.annualRate = n;
+      const inp = document.getElementById(`input-rate`);
+      if (inp) inp.value = String(n);
+      updateEstimator();
+      persistState();
+    }
+    function syncRateFromNumber(val) {
+      const n = Math.min(12, Math.max(1, parseFloat(val) || 5.2));
+      appState.annualRate = n;
+      const sld = document.getElementById(`slider-rate`);
+      if (sld) sld.value = String(n);
+      updateEstimator();
+      persistState();
+    }
+
+    function updateEstimator() {
+      const f = appState.fatherCm;
+      const m = appState.motherCm;
+      const target = appState.sex === `boy`
+        ? (f + m + 13) / 2
+        : (f + m - 13) / 2;
+      const low = (target - 7.5).toFixed(1);
+      const high = (target + 7.5).toFixed(1);
+
+      const tMain = document.getElementById(`est-target-main`);
+      const tRange = document.getElementById(`est-target-range`);
+      if (tMain) tMain.textContent = `${target.toFixed(1)} cm`;
+      if (tRange) tRange.textContent = `遺傳靶身高常態區間（±7.5 cm）：${low} – ${high} cm`;
+
+      const r = appState.annualRate;
+      const rVal = document.getElementById(`est-rate-val`);
+      const rBadge = document.getElementById(`est-rate-badge`);
+      const rDesc = document.getElementById(`est-rate-desc`);
+
+      if (rVal) rVal.textContent = `${r.toFixed(1)} cm / 年`;
+      if (rBadge && rDesc) {
+        rBadge.className = `rate-status`;
+        if (r < 4.0) {
+          rBadge.classList.add(`is-alert`);
+          rBadge.textContent = `紅燈警訊：低於每年 4 公分底線`;
+          rDesc.textContent = `4 歲至青春期前若年成長低於 4 公分，代表生長速度明顯偏慢，建議攜帶歷年健檢身高紀錄至兒童內分泌科檢查骨齡與荷爾蒙。`;
+        } else if (r >= 8.0) {
+          rBadge.classList.add(`is-warn`);
+          rBadge.textContent = `留意暴衝：年增超過 8 公分`;
+          rDesc.textContent = `若已進入青春期抽高階段屬常見現象；但若女生未滿 8 歲或男生未滿 9 歲即出現快速暴長，需警覺性早熟使骨齡超前，建議請醫師評估。`;
+        } else {
+          rBadge.classList.add(`is-ok`);
+          rBadge.textContent = `穩健成長節奏（符合常態基準）`;
+          rDesc.textContent = `屬於理想的穩健成長速度，請持續落實「吃、睡、動、心」日常處方，並維持每半年量測一次身高與體重。`;
+        }
+      }
+    }
+
+    // =========================================
+    // 8. State Persistence (notebookAppApi)
+    // =========================================
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            checkedIds: appState.checkedIds,
+            ageStage: appState.ageStage,
+            sex: appState.sex,
+            fatherCm: appState.fatherCm,
+            motherCm: appState.motherCm,
+            annualRate: appState.annualRate
+          });
+        } catch (err) {
+          // Graceful no-op in non-host environments
+        }
+      }
+    }
+
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (Array.isArray(saved.checkedIds)) {
+        appState.checkedIds = saved.checkedIds.filter(function (x) { return typeof x === `string`; });
+      }
+      if (typeof saved.ageStage === `string` && AGE_STAGES[saved.ageStage]) {
+        appState.ageStage = saved.ageStage;
+      }
+      if (saved.sex === `boy` || saved.sex === `girl`) {
+        appState.sex = saved.sex;
+      }
+      if (typeof saved.fatherCm === `number`) appState.fatherCm = saved.fatherCm;
+      if (typeof saved.motherCm === `number`) appState.motherCm = saved.motherCm;
+      if (typeof saved.annualRate === `number`) appState.annualRate = saved.annualRate;
+    }
+
+    async function initApp() {
+      buildClockGeometry();
+      initScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreFromState(saved);
+        } catch (err) {
+          // Proceed with defaults
+        }
+      }
+
+      // Sync UI from restored or default state
+      selectClockPhase(appState.activePhase);
+      switchAgeStage(appState.ageStage);
+      renderChecklist();
+
+      const sldF = document.getElementById(`slider-father`);
+      const inpF = document.getElementById(`input-father`);
+      const sldM = document.getElementById(`slider-mother`);
+      const inpM = document.getElementById(`input-mother`);
+      const sldR = document.getElementById(`slider-rate`);
+      const inpR = document.getElementById(`input-rate`);
+      if (sldF) sldF.value = String(appState.fatherCm);
+      if (inpF) inpF.value = String(appState.fatherCm);
+      if (sldM) sldM.value = String(appState.motherCm);
+      if (inpM) inpM.value = String(appState.motherCm);
+      if (sldR) sldR.value = String(appState.annualRate);
+      if (inpR) inpR.value = String(appState.annualRate);
+      setChildSex(appState.sex);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      initApp();
+    });
+  </script>
+</body>
+</html>
